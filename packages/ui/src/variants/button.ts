@@ -88,7 +88,7 @@ export const buttonVariants = cva(
         link:
           // Link style: Brand text. Disable scale micro-interactions for
           // inline links; they should feel like text, not buttons.
-          "bg-transparent text-brand-600! visited:text-brand-600! focus:text-brand-600! underline-offset-4 hover:underline disabled:no-underline p-0 h-auto hover:text-brand-700! active:text-brand-700! hover:scale-100 active:scale-100 dark:text-brand-400! dark:visited:text-brand-400! dark:focus:text-brand-400! dark:hover:text-brand-300! dark:active:text-brand-300!",
+          "bg-transparent text-brand-600! visited:text-brand-600! focus:text-brand-600! underline-offset-4 hover:underline disabled:no-underline h-auto hover:text-brand-700! active:text-brand-700! hover:scale-100 active:scale-100 dark:text-brand-400! dark:visited:text-brand-400! dark:focus:text-brand-400! dark:hover:text-brand-300! dark:active:text-brand-300!",
 
         transparent:
           // Ghost/Transparent: sidebar items, quiet actions.
@@ -109,6 +109,12 @@ export const buttonVariants = cva(
         icon: "h-10 w-10 p-2 rounded-xl gap-0 [&_svg]:size-5",
       },
     },
+    compoundVariants: [
+      // A link is text: no padding in any size. This sits here because a
+      // `p-0` in the variant lost to the size's `px-* py-*`, which come
+      // after it, so every link button carried the padding of a filled one.
+      { variant: "link", class: "p-0" },
+    ],
     defaultVariants: {
       variant: "primary",
       size: "md",

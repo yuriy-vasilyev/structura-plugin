@@ -30,6 +30,7 @@ import {
 } from "@structura/types";
 import { useCampaignForm } from "@/features/campaigns/context/CampaignContext";
 import { useSitePersonasQuery } from "@/features/personas";
+import { personaPickerOptions } from "@/features/personas/api/usePersonasQuery";
 import { SeoRuleName, useLicense, useSeoRules } from "@/features/settings";
 import { isContentSettingRule } from "@/features/settings/api/useSeoRules";
 import { CampaignLanguageField } from "@/features/campaigns/components/CampaignLanguageField";
@@ -66,20 +67,21 @@ export const CoreContentSettings = ({ showLanguage = true }: CoreContentSettings
   const maxPostLength = isPaidLicense ? POST_LENGTH_MAX : FREE_POST_LENGTH_MAX;
   // Site-scoped: the whole workspace library here listed every sibling
   // site's voice on a multi-site workspace (2026-09-22).
-  const { data: personas, isLoading: loadingPersonas } = useSitePersonasQuery(
-    intelligence.personaId,
-  );
+  const {
+    data: personas,
+    soleVoice,
+    isLoading: loadingPersonas,
+  } = useSitePersonasQuery(intelligence.personaId);
 
   const personaOptions = useMemo(
-    () => [
-      { value: "random", label: __("Random persona", "structura") },
-      // 2026-05-01 — `String(p.id)` normalises legacy numeric ids
-      // and cloud nanoids into one shape so the form's
-      // `String(personaId)` value round-trips through `<Select>`'s
-      // strict-equality option-find regardless of source.
-      ...personas.map((p: any) => ({ value: String(p.id), label: p.name })),
-    ],
-    [personas],
+    () =>
+      personaPickerOptions(
+        personas,
+        soleVoice,
+        intelligence.personaId,
+        __("Random persona", "structura"),
+      ),
+    [personas, soleVoice, intelligence.personaId],
   );
 
   return (

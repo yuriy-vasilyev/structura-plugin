@@ -35,7 +35,8 @@ vi.mock("@/features/settings/api/useLicense", () => ({
   useLicense: () => ({ hasWorkspace: h.hasWorkspace }),
 }));
 
-import { useWpUsersQuery } from "../usePersonasQuery";
+import { personaPickerOptions, soleSiteVoice, useWpUsersQuery } from "../usePersonasQuery";
+import type { Persona } from "../../types";
 
 function wrapperWithClient(): (props: { children: ReactNode }) => ReactNode {
   const client = new QueryClient({
@@ -85,5 +86,33 @@ describe("useWpUsersQuery", () => {
     expect(h.apiFetchImpl).toHaveBeenCalledWith({
       path: "/structura/v1/users",
     });
+  });
+});
+
+describe("personaPickerOptions — a site with one bound voice (2026-12-08)", () => {
+  const voice = { id: "p-mine", name: "The Analytical API Strategist" } as Persona;
+  const second = { id: "p-second", name: "The Village Pharmacist" } as Persona;
+
+  it("lists the one voice under its name and keeps the stored value random", () => {
+    expect(personaPickerOptions([voice], voice, "random", "Random persona")).toEqual([
+      { value: "random", label: "The Analytical API Strategist" },
+    ]);
+  });
+
+  it("keeps the voice's own id when the campaign already names it", () => {
+    expect(personaPickerOptions([voice], voice, "p-mine", "Random persona")).toEqual([
+      { value: "p-mine", label: "The Analytical API Strategist" },
+    ]);
+  });
+
+  it("keeps Random persona when the campaign names a voice the site never bound", () => {
+    const options = personaPickerOptions([voice, second], voice, "p-second", "Random persona");
+    expect(options.map((o) => o.value)).toEqual(["random", "p-mine", "p-second"]);
+  });
+
+  it("finds no sole voice with none or several bound, or a binding to a deleted persona", () => {
+    expect(soleSiteVoice([voice, second], [])).toBeNull();
+    expect(soleSiteVoice([voice, second], ["p-mine", "p-second"])).toBeNull();
+    expect(soleSiteVoice([voice, second], ["p-mine", "p-gone"])).toBe(voice);
   });
 });

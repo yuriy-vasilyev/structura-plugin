@@ -1,5 +1,35 @@
 # Changelog
 
+## [2.47.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.46.0...v2.47.0) (2026-12-08)
+
+
+### Features
+
+* **billing:** let BYOK subscribers upgrade to Cloud in the customer portal ([785be00](https://github.com/yuriy-vasilyev/structura-core/commit/785be0043d6b53a817aa981672a9991ef4ca16f6))
+
+
+### Bug Fixes
+
+* **ai:** write a numbered list when the pages that rank are lists ([4c632f2](https://github.com/yuriy-vasilyev/structura-core/commit/4c632f230d0163cb6b0b2f8e00fa95697bd4996b))
+* **billing:** tell Cloud subscribers that a move to BYOK goes through support ([5a7e4a7](https://github.com/yuriy-vasilyev/structura-core/commit/5a7e4a7d9f23e6cadce2ce233a7f89eabd23174b))
+* **client:** name a site's one persona instead of "Random persona" ([a546dd7](https://github.com/yuriy-vasilyev/structura-core/commit/a546dd7a259bcaea77c2ce53d8cd9be7ed1a917f))
+* **discovery:** give Claude room to reason before it answers in keyword and authority discovery ([3fde9fd](https://github.com/yuriy-vasilyev/structura-core/commit/3fde9fd50216fceb713aec43d42321462238f3ac))
+* **functions:** end a headless stock run refused as a duplicate topic ([3d36def](https://github.com/yuriy-vasilyev/structura-core/commit/3d36defaa066541d9eaf1b651e6639129316958a))
+* **functions:** keep the ops Telegram chat for urgent defects only ([cf6842d](https://github.com/yuriy-vasilyev/structura-core/commit/cf6842d51c47a80b441f471b0be053cbf257f04c))
+* **functions:** read the site's full brand palette, not one color ([19b6948](https://github.com/yuriy-vasilyev/structura-core/commit/19b6948075557a44fea7f772f76df6cad17a98b7))
+* **functions:** unmount the ops Telegram secrets from the AppSumo refund reminder ([4865941](https://github.com/yuriy-vasilyev/structura-core/commit/4865941bfbd6c5438977be82196ee2e57f2378c7))
+* **headless:** rebuild a post's FAQ and how-to schema when it is edited ([2d2238a](https://github.com/yuriy-vasilyev/structura-core/commit/2d2238a70453c18330eb6e62f15f7f51606f12d8))
+* **seo-intel:** keep the People Also Ask lookup off DataForSEO's poisoned-results check ([9bab025](https://github.com/yuriy-vasilyev/structura-core/commit/9bab025195de9fe6c05ae8b1e5c7d89647fc5c23))
+* **stock:** prepare no posts for a site with no image key, and never send the text key to the image provider ([88f63c6](https://github.com/yuriy-vasilyev/structura-core/commit/88f63c678e310e1646e9b12f55c5aac2495f1688))
+* **stock:** retire a prepared post whose slug is already published ([f846063](https://github.com/yuriy-vasilyev/structura-core/commit/f8460635617bb22f7ee400561fc7089a784c528d))
+* **ui:** link buttons carry no padding ([6dded8a](https://github.com/yuriy-vasilyev/structura-core/commit/6dded8ae301c2b4a31832842fdaa3c430e41086f))
+* **web:** keep a setup step's result in view when its loader gives way ([c98e7bc](https://github.com/yuriy-vasilyev/structura-core/commit/c98e7bcf2e4d482dcccbb4993093d7308269c4dc))
+* **web:** name a site's one persona instead of "Random per post" ([16a4a61](https://github.com/yuriy-vasilyev/structura-core/commit/16a4a6160176e2348ebc5871dc8bc496cde99780))
+* **web:** name no image provider on a campaign page when the site has no image key ([02b6fb0](https://github.com/yuriy-vasilyev/structura-core/commit/02b6fb0ecdbdf48d1ae741295c8c5ceea601b892))
+* **web:** say the saved keys are loading instead of showing a count of zero ([2d57a42](https://github.com/yuriy-vasilyev/structura-core/commit/2d57a42cd47acac7d7ac1133c55f16e2dfe55bd1))
+* **web:** show placeholders on the billing page while the subscription loads ([868a026](https://github.com/yuriy-vasilyev/structura-core/commit/868a02623eccaac5099a98928ae0b502e26d5f43))
+* **www:** say the Free plan publishes one post a week, not 100 a month ([e34f157](https://github.com/yuriy-vasilyev/structura-core/commit/e34f157afc3f356c71ce3327b41bfc41d28fa374))
+
 ## [2.46.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.45.0...v2.46.0) (2026-11-27)
 
 

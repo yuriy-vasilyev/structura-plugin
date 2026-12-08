@@ -80,6 +80,40 @@ export const useMemberPersonaIdsQuery = () => {
   });
 };
 
+/** The only persona bound to this site, or null when it has none or several. */
+export function soleSiteVoice(
+  library: Persona[] | undefined,
+  memberIds: string[] | undefined,
+): Persona | null {
+  const memberSet = new Set(memberIds ?? []);
+  const members = (library ?? []).filter((p) => memberSet.has(String(p.id)));
+  return members.length === 1 ? members[0] : null;
+}
+
+/**
+ * Entries for a campaign's persona picker. A site with one bound voice lists
+ * that voice alone, under its name, because there is nothing to rotate
+ * (2026-12-08). Its value stays "random" unless the campaign already names
+ * the voice, so the campaign rotates once a second voice is bound.
+ */
+export function personaPickerOptions(
+  voices: Persona[],
+  soleVoice: Persona | null,
+  selectedPersonaId: string | number | undefined,
+  randomLabel: string,
+): Array<{ value: string; label: string }> {
+  if (soleVoice && voices.length === 1) {
+    const id = String(soleVoice.id);
+    return [{ value: String(selectedPersonaId) === id ? id : "random", label: soleVoice.name }];
+  }
+  return [
+    { value: "random", label: randomLabel },
+    // `String(p.id)` puts legacy numeric ids and cloud nanoids in one shape,
+    // so the form's `String(personaId)` finds its option (2026-05-01).
+    ...voices.map((p) => ({ value: String(p.id), label: p.name })),
+  ];
+}
+
 /**
  * Personas that write for THIS site — the workspace library narrowed to the
  * activation's membership set, plus `selectedPersonaId` when the campaign
@@ -99,6 +133,8 @@ export const useMemberPersonaIdsQuery = () => {
  *   - `selectedPersonaId` is appended when it is not a member, because live
  *     campaigns do name personas their site never bound. Dropping it would
  *     rewrite the campaign's voice to "random" on the next save.
+ *
+ * `soleVoice` is the site's one bound voice, null with none or several.
  *
  * `isLoading` covers BOTH queries: rendering the options off a resolved
  * library while memberships are still in flight would flash the full list.
@@ -123,7 +159,9 @@ export const useSitePersonasQuery = (selectedPersonaId?: string | number) => {
     return members;
   }, [library, memberIds, selectedPersonaId]);
 
-  return { data, isLoading: personasLoading || membersLoading };
+  const soleVoice = useMemo(() => soleSiteVoice(library, memberIds), [library, memberIds]);
+
+  return { data, soleVoice, isLoading: personasLoading || membersLoading };
 };
 
 // Fetch WP Users (with longer cache)

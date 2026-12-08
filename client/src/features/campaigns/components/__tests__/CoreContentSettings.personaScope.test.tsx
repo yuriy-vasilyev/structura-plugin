@@ -77,19 +77,38 @@ describe("CoreContentSettings — persona picker is scoped to the site", () => {
   it("offers only the voices bound to this site, not the whole workspace library", async () => {
     h.envelope.personas = [
       persona("p-mine", "The Strategic Apothecary Advisor"),
+      persona("p-second", "The Village Pharmacist"),
       persona("p-sibling", "The Balcony Botanist"),
       persona("p-other", "Jenna Ima"),
     ];
-    h.envelope.memberPersonaIds = ["p-mine"];
+    h.envelope.memberPersonaIds = ["p-mine", "p-second"];
 
     renderPanel();
 
     const options = await openPersonaPicker("Random persona");
 
     expect(options).toContain("The Strategic Apothecary Advisor");
+    expect(options).toContain("The Village Pharmacist");
     expect(options).not.toContain("The Balcony Botanist");
     expect(options).not.toContain("Jenna Ima");
     expect(options).toContain("Random persona");
+  });
+
+  it("names the site's one voice instead of Random persona (dataforseo.com, 2026-12-08)", async () => {
+    // A site with one bound voice has nothing to rotate. The form still
+    // holds "random", so the campaign rotates once a second voice is bound.
+    h.envelope.personas = [
+      persona("p-mine", "The Analytical API Strategist"),
+      persona("p-house", "House voice"),
+    ];
+    h.envelope.memberPersonaIds = ["p-mine"];
+
+    renderPanel();
+
+    const options = await openPersonaPicker("The Analytical API Strategist");
+
+    expect(options).toEqual(["The Analytical API Strategist"]);
+    expect(screen.queryByText("Random persona")).not.toBeInTheDocument();
   });
 
   it("keeps a persona the campaign already names after it stops being a member", async () => {

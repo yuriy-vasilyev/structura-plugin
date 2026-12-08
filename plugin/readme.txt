@@ -322,6 +322,13 @@ logs, and settings unless you explicitly turn the toggle on first.
 
 == Changelog ==
 
+= 2.47.0 =
+* Fixed: a site with one persona names it in the campaign form and on
+  the campaigns list instead of "Random persona". The campaign starts
+  rotating once a second persona writes for the site.
+* Fixed: link-style buttons carry no padding and line up with the text
+  around them.
+
 = 2.46.0 =
 * New: a site with no OpenAI or Gemini key says so. On plans that run on
   your own key, the campaign and one-off post forms and the Visuals page
@@ -625,6 +632,10 @@ repository:
 [github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md](https://github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md)
 
 == Upgrade Notice ==
+
+= 2.47.0 =
+A site with one persona now names it instead of "Random persona". Safe
+upgrade. No database migrations.
 
 = 2.46.0 =
 Sites with no image key now say so instead of failing, and the Visuals

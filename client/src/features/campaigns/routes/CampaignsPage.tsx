@@ -21,7 +21,11 @@ import {
 } from "lucide-react";
 import { useCampaignsQuery } from "@/features/campaigns/api/useCampaignsQuery";
 import { useAcknowledgeRunMutation } from "@/features/dashboard/api/useNeedsAttentionQuery";
-import { usePersonasQuery } from "@/features/personas";
+import {
+  soleSiteVoice,
+  useMemberPersonaIdsQuery,
+  usePersonasQuery,
+} from "@/features/personas";
 import { Badge, Button, cn, EmptyState as UiEmptyState, PageLoader } from "@structura/ui";
 import { PageTitle } from "@/components/Layout/PageTitle";
 import { PageDescription } from "@/components/Layout/PageSubtitle";
@@ -106,6 +110,8 @@ export const CampaignsPage = () => {
   const { isLicensed, isPaidLicense, plan, maxCampaigns } = useLicense();
   const { activeProviders } = useAiConnections();
   const { data: personas = [] } = usePersonasQuery();
+  const { data: memberPersonaIds } = useMemberPersonaIdsQuery();
+  const soleVoiceName = soleSiteVoice(personas, memberPersonaIds)?.name;
 
   const isManagedAiPlan = isManagedPlan(plan as PlanId);
   const hasApiKey = activeProviders.length > 0;
@@ -327,7 +333,11 @@ export const CampaignsPage = () => {
             <CampaignCard
               key={campaign.id}
               campaign={campaign}
-              personaName={getPersonaLabel(campaign.intelligence.personaId, personaMap)}
+              personaName={getPersonaLabel(
+                campaign.intelligence.personaId,
+                personaMap,
+                soleVoiceName,
+              )}
               onClick={() => navigate(`/campaigns/${campaign.id}`)}
               isManagedAiPlan={isManagedAiPlan}
             />
@@ -690,9 +700,12 @@ const getPersonaLabel = (
   // doesn't drop nanoids on the floor (the symptom would be every
   // campaign card showing "Unknown persona" post-cloud-migration).
   personaId: string | number | "random",
-  personaMap: Map<string | number, string>
+  personaMap: Map<string | number, string>,
+  // The site's one bound voice: a "random" campaign has nothing to rotate
+  // through, so the card names it (2026-12-08).
+  soleVoiceName?: string
 ): string => {
-  if (personaId === "random") return __("Random persona", "structura");
+  if (personaId === "random") return soleVoiceName ?? __("Random persona", "structura");
   return personaMap.get(personaId) ?? __("Unknown persona", "structura");
 };
 
