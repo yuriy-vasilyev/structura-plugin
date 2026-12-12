@@ -11940,8 +11940,8 @@ msgstr "Redactar a partir de mi sitio"
 msgid "Drafted"
 msgstr "Redactado"
 
-msgid "Drafted the medium, the technique and what to avoid from your images."
-msgstr "Hemos redactado el medio, la técnica y lo que hay que evitar a partir de tus imágenes."
+msgid "Drafted all five fields from your images. Change anything."
+msgstr "Hemos redactado los cinco campos a partir de tus imágenes. Cambia lo que quieras."
 
 msgid "Drafted the technique and what to avoid from your site."
 msgstr "Hemos redactado la técnica y lo que hay que evitar a partir de tu sitio."
@@ -11955,8 +11955,8 @@ msgstr "Redactando a partir de tu sitio."
 msgid "Reading your images"
 msgstr "Leyendo tus imágenes"
 
-msgid "Upload up to three images in the style you want. We read the style from them and draft the medium, the technique and what to avoid. The images aren’t stored."
-msgstr "Sube hasta tres imágenes con el estilo que quieres. Leemos su estilo y redactamos el medio, la técnica y lo que hay que evitar. Las imágenes no se guardan."
+msgid "Upload up to three images in the style you want. We read the style from them and draft all five fields. The images aren’t stored."
+msgstr "Sube hasta tres imágenes con el estilo que quieres. Leemos su estilo y redactamos los cinco campos. Las imágenes no se guardan."
 
 msgid "Colors in your images"
 msgstr "Colores de tus imágenes"

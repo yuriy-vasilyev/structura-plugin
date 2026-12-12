@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T08:19:25+00:00\n"
+"POT-Creation-Date: 2026-12-12T11:41:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: structura\n"
@@ -628,27 +628,27 @@ msgid "Failed to bind visual preset."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5407
-#: plugin/includes/Api/Rest_Api.php:7949
+#: plugin/includes/Api/Rest_Api.php:7951
 msgid "Failed to fork persona."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5418
-#: plugin/includes/Api/Rest_Api.php:7960
+#: plugin/includes/Api/Rest_Api.php:7962
 msgid "Failed to set default persona."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5428
-#: plugin/includes/Api/Rest_Api.php:7991
+#: plugin/includes/Api/Rest_Api.php:7993
 msgid "Failed to list workspace keys."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5439
-#: plugin/includes/Api/Rest_Api.php:8002
+#: plugin/includes/Api/Rest_Api.php:8004
 msgid "Credential id and provider are required."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5442
-#: plugin/includes/Api/Rest_Api.php:8005
+#: plugin/includes/Api/Rest_Api.php:8007
 msgid "Failed to bind workspace key."
 msgstr ""
 
@@ -1475,8 +1475,8 @@ msgstr ""
 msgid "Failed to turn on preparing ahead."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7488 plugin/includes/Api/Rest_Api.php:7775
-#: plugin/includes/Api/Rest_Api.php:7823 plugin/includes/Api/Rest_Api.php:7858
+#: plugin/includes/Api/Rest_Api.php:7488 plugin/includes/Api/Rest_Api.php:7777
+#: plugin/includes/Api/Rest_Api.php:7825 plugin/includes/Api/Rest_Api.php:7860
 msgid "Invalid character details."
 msgstr ""
 
@@ -1492,53 +1492,53 @@ msgstr ""
 msgid "The preview did not render."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7695
+#: plugin/includes/Api/Rest_Api.php:7697
 msgid "Add one to three images."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7699 plugin/includes/Api/Rest_Api.php:7778
+#: plugin/includes/Api/Rest_Api.php:7701 plugin/includes/Api/Rest_Api.php:7780
 msgid "This image is larger than 10 MB. Use a smaller one."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7703 plugin/includes/Api/Rest_Api.php:7781
+#: plugin/includes/Api/Rest_Api.php:7705 plugin/includes/Api/Rest_Api.php:7783
 msgid "This file type can’t be used. Use a JPG, PNG or WebP image."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7727
+#: plugin/includes/Api/Rest_Api.php:7729
 msgid ""
 "Couldn’t draft from your images right now. Try again, or fill the fields "
 "yourself."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7789
+#: plugin/includes/Api/Rest_Api.php:7791
 msgid "The image didn’t upload. Try again in a moment."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7806
+#: plugin/includes/Api/Rest_Api.php:7808
 msgid "The image couldn’t be removed. Try again in a moment."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7835
+#: plugin/includes/Api/Rest_Api.php:7837
 msgid "The description could not be drafted."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7875
+#: plugin/includes/Api/Rest_Api.php:7877
 msgid "The sheet didn’t finish. Try again in a moment."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7891
+#: plugin/includes/Api/Rest_Api.php:7893
 msgid "The sheet could not be approved."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7908
+#: plugin/includes/Api/Rest_Api.php:7910
 msgid "The character could not be removed."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7972
+#: plugin/includes/Api/Rest_Api.php:7974
 msgid "Failed to add persona to this site."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7981
+#: plugin/includes/Api/Rest_Api.php:7983
 msgid "Failed to remove persona from this site."
 msgstr ""
 
@@ -1942,7 +1942,7 @@ msgid "Open menu"
 msgstr ""
 
 #: client/src/components/Layout/headerNav.ts:36
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:175
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:181
 #: client/src/features/channels/components/CampaignBindingsPicker.tsx:86
 msgid "Campaigns"
 msgstr ""
@@ -2297,7 +2297,7 @@ msgstr ""
 #: client/src/features/ai-engine/components/ProviderCatalogCard.tsx:77
 #: client/src/features/campaigns/components/CampaignAiEngineSection.tsx:118
 #: client/src/features/campaigns/components/CampaignAiEngineSection.tsx:309
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:229
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:231
 #: client/src/features/campaigns/components/FallbackProviderRow.tsx:207
 #: client/src/features/campaigns/components/PregenerationControl.tsx:103
 #: client/src/features/campaigns/routes/CreateCampaignPage.tsx:864
@@ -3162,7 +3162,7 @@ msgid "You're using %1$d of %2$d campaigns on your current plan."
 msgstr ""
 
 #: client/src/features/campaigns/api/useCampaignMutations.ts:311
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:267
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:273
 msgid "You've reached your plan's campaign limit."
 msgstr ""
 
@@ -3171,7 +3171,7 @@ msgid "Campaign limit reached"
 msgstr ""
 
 #: client/src/features/campaigns/api/useCampaignMutations.ts:326
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:283
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:289
 msgid "Contact us"
 msgstr ""
 
@@ -3543,29 +3543,29 @@ msgstr ""
 msgid "Browse Channels Store"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:41
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:42
 #: client/src/features/campaigns/routes/CampaignViewPage.tsx:1114
 #: client/src/features/campaigns/routes/CampaignViewPage.tsx:1122
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:60
 msgid "Publish immediately"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:42
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:43
 #: client/src/features/campaigns/routes/CampaignViewPage.tsx:1118
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:61
 msgid "Save as draft"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:75
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:82
 #: client/src/features/campaigns/components/steps/SimpleStepStrategy.tsx:71
 #: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:202
 #: client/src/features/campaigns/components/steps/StepObjective.tsx:66
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:695
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:708
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:569
 msgid "Random persona"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:104
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:106
 #: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:150
 #: client/src/features/campaigns/components/steps/StepArchitecture.tsx:68
 #: client/src/features/campaigns/routes/CampaignViewPage.tsx:696
@@ -3573,31 +3573,31 @@ msgstr ""
 msgid "Post Length"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:117
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:135
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:119
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:137
 #: client/src/features/campaigns/components/steps/StepArchitecture.tsx:97
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:844
 msgid "Words"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:166
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:168
 msgid "Choose…"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:182
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:191
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:184
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:193
 #: client/src/features/campaigns/routes/CampaignViewPage.tsx:700
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:855
 msgid "Post Status"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:192
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:194
 #: client/src/features/campaigns/components/WritingApproachOverride.tsx:89
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:856
 msgid "Select…"
 msgstr ""
 
-#: client/src/features/campaigns/components/CoreContentSettings.tsx:206
+#: client/src/features/campaigns/components/CoreContentSettings.tsx:208
 #: client/src/features/campaigns/components/steps/StepArchitecture.tsx:103
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:869
 msgid ""
@@ -3756,8 +3756,8 @@ msgid "Strategy"
 msgstr ""
 
 #: client/src/features/campaigns/components/NewScheduleModal.tsx:367
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:231
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:744
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:237
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:757
 #: client/src/features/dashboard/components/RecentSinglePostRuns.tsx:145
 #: client/src/features/dashboard/routes/DashboardPage.tsx:68
 msgid "Generate Post"
@@ -5694,132 +5694,132 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:83
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:87
 msgid "Campaigns need a license — claim a free one to schedule posts."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:89
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:93
 msgid ""
 "You're using %1$d of %2$d campaigns on your plan. Pause or delete one, or "
 "contact us for more."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:144
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:150
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:614
 msgid "Connect an AI provider in the AI Engine settings first."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:166
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:172
 #: client/src/features/channels/components/CampaignBindingsPicker.tsx:137
 msgid "Loading campaigns…"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:181
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:187
 msgid "Create and manage your content campaigns."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:200
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:206
 msgid ""
 "You're using %1$d of %2$d campaigns on your plan. Pause or delete one to "
 "free up a slot, or contact us for more."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:209
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:215
 msgid "%1$d of %2$d campaigns used on your plan."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:217
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:223
 msgid "%1$d / %2$d campaigns"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:240
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:246
 #: client/src/features/campaigns/routes/CreateCampaignPage.tsx:532
 #: client/src/features/dashboard/routes/DashboardPage.tsx:77
 msgid "New Campaign"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:272
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:278
 msgid ""
 "You're using %1$d of %2$d campaigns. Pause or delete one to free up a slot, "
 "or contact us if you need more."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:321
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:327
 msgid "Hide completed (%s)"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:342
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:352
 msgid "Want more from your campaigns?"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:345
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:355
 msgid ""
 "Upgrade to Pro for keyword research, authority domains, pre-generated "
 "publishes, more active campaigns, and more."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:370
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:380
 msgid "See Plans"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:509
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:519
 msgid "Last run failed — %s. View details."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:512
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:517
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:522
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:527
 msgid "Last run failed — view details."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:521
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:531
 msgid "Needs attention"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:593
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:603
 msgid "published"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:615
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:625
 msgid "Next run"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:649
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:659
 msgid "Ends"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:665
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:675
 msgid "Ongoing"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:696
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:709
 msgid "Unknown persona"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:726
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:739
 msgid "Generate a post now — automate later"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:729
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:742
 msgid ""
 "Anonymous installs can generate posts one at a time. Claim a free license to "
 "unlock campaigns that publish on a schedule."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:756
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:769
 #: client/src/features/dashboard/components/UpgradeCard.tsx:45
 #: client/src/features/settings/routes/VisualsPage.tsx:1654
 msgid "Get Free License"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:778
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:791
 msgid "No campaigns yet"
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:779
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:792
 msgid "Create your first campaign to start generating content automatically."
 msgstr ""
 
-#: client/src/features/campaigns/routes/CampaignsPage.tsx:786
+#: client/src/features/campaigns/routes/CampaignsPage.tsx:799
 msgid "Create Campaign"
 msgstr ""
 
@@ -11357,12 +11357,11 @@ msgstr ""
 #: client/src/features/settings/signatures/ImageDraftPanel.tsx:61
 msgid ""
 "Upload up to three images in the style you want. We read the style from them "
-"and draft the medium, the technique and what to avoid. The images aren’t "
-"stored."
+"and draft all five fields. The images aren’t stored."
 msgstr ""
 
 #: client/src/features/settings/signatures/ImageDraftPanel.tsx:93
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:190
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:185
 msgid "Reading your images"
 msgstr ""
 
@@ -11379,22 +11378,22 @@ msgctxt "verb"
 msgid "Draft"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:149
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:144
 msgid "Drafting from your site."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:168
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:163
 msgid ""
 "Couldn’t draft from your site right now. Try again, or fill the fields "
 "yourself."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:177
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:172
 msgid "Drafted the technique and what to avoid from your site."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:224
-msgid "Drafted the medium, the technique and what to avoid from your images."
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:225
+msgid "Drafted all five fields from your images. Change anything."
 msgstr ""
 
 #: client/src/features/settings/signatures/SignatureBuilder.tsx:231

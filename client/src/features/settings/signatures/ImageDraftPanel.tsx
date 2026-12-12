@@ -59,7 +59,7 @@ export function ImageDraftPanel({
     >
       <p className="m-0! max-w-[62ch] text-[12.5px] leading-normal text-neutral-600 dark:text-neutral-300">
         {__(
-          "Upload up to three images in the style you want. We read the style from them and draft the medium, the technique and what to avoid. The images aren’t stored.",
+          "Upload up to three images in the style you want. We read the style from them and draft all five fields. The images aren’t stored.",
           "structura"
         )}
       </p>

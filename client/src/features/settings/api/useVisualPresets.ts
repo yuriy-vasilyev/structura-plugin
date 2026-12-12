@@ -549,7 +549,7 @@ export interface DraftSignatureFromImagesInput {
   images: string[];
   /** The media the builder offers; the drafted medium is one of them. */
   media: VisualMedium[];
-  /** en, de, es or fr: the language of the technique and avoid lines. Absent means en. */
+  /** en, de, es or fr: the language of the drafted texts. Absent means en. */
   locale?: string;
 }
 
@@ -557,14 +557,18 @@ export interface DraftSignatureFromImagesInput {
 export interface DraftSignatureFromImagesResult {
   medium: VisualMedium;
   technique: string;
+  /** May be empty; missing from a cloud deployed before 2026-12-12 (spec §14.3). */
+  motifs?: string;
+  /** May be empty; missing as `motifs`. */
+  composition?: string;
   avoid: string;
-  /** Up to six `#RRGGBB` colours the samples share, accent first; missing reads as none. */
+  /** Up to six `#RRGGBB` colours measured from the samples, accent first; missing reads as none. */
   palette?: string[];
 }
 
 /**
- * "Draft from images": one vision pass over the samples drafts the medium,
- * the technique and what to avoid. Stores nothing; the caller shows failures.
+ * "Draft from images": one vision pass over the samples drafts the medium
+ * and the four text fields. Stores nothing; the caller shows failures.
  */
 export function useDraftSignatureFromImagesMutation() {
   return useMutation({

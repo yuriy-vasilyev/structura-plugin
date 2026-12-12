@@ -150,6 +150,12 @@ const DRAFTED = {
   technique: "Flat vector shapes, thick outlines.",
   avoid: "Gradients, photo textures.",
 };
+/** The answer since 2026-12-12 (specs/visual-signatures.md §14.3): motifs and composition too. */
+const FOUR_FIELDS = {
+  ...DRAFTED,
+  motifs: "One simplified object as a solid silhouette, blank rounded tags.",
+  composition: "The object large and centered on a flat full-frame ground.",
+};
 
 beforeEach(() => {
   apiFetchMock.mockReset();
@@ -347,7 +353,7 @@ describe("Draft from images (spec §14.4)", () => {
     expect(toggle).toHaveAttribute("aria-controls", panel().id);
     expect(
       within(panel()).getByText(
-        "Upload up to three images in the style you want. We read the style from them and draft the medium, the technique and what to avoid. The images aren’t stored."
+        "Upload up to three images in the style you want. We read the style from them and draft all five fields. The images aren’t stored."
       )
     ).toBeInTheDocument();
     expect(
@@ -414,7 +420,43 @@ describe("Draft from images (spec §14.4)", () => {
     await waitFor(() => expect(field("Technique")).toBeEnabled());
   });
 
-  it("sets the medium, fills Technique and Avoid with Drafted marks, and leaves Motifs and Composition alone", async () => {
+  // 2026-12-12: the draft left Motifs and Composition to the owner, so its
+  // result could be neither previewed nor saved.
+  it("sets the medium and fills the four text fields with Drafted marks, over what was typed", async () => {
+    stubImageDecoding({ decodes: true });
+    apiFetchMock.mockResolvedValue(FOUR_FIELDS);
+    const onFieldEdited = vi.fn();
+    const initial = newCustomDraft("Northfield Garden");
+    initial.fields.motifs = "Plants and leaves";
+    render(<Harness initial={initial} onFieldEdited={onFieldEdited} />);
+    fireEvent.click(imagesToggle());
+    await pickScaled(new File(["x"], "a.jpg", { type: "image/jpeg" }), 1);
+
+    fireEvent.click(draftButton());
+
+    await waitFor(() => expect(field("Technique")).toHaveValue(FOUR_FIELDS.technique));
+    const state = draftState();
+    expect(state.medium).toBe("illustration");
+    expect(state.fields).toEqual({
+      technique: FOUR_FIELDS.technique,
+      motifs: FOUR_FIELDS.motifs,
+      composition: FOUR_FIELDS.composition,
+      avoid: FOUR_FIELDS.avoid,
+    });
+    expect(state.name).toBe("Northfield Garden");
+    // The four text fields carry the mark; the medium switches without one.
+    expect(state.drafted).toEqual({ technique: true, motifs: true, composition: true, avoid: true });
+    expect(within(fieldGroup("Motifs")).getByText("Drafted")).toBeInTheDocument();
+    expect(within(fieldGroup("Composition")).getByText("Drafted")).toBeInTheDocument();
+    expect(onFieldEdited.mock.calls).toEqual([["technique"], ["motifs"], ["composition"], ["avoid"]]);
+    expect(
+      screen
+        .getByText("Drafted all five fields from your images. Change anything.")
+        .closest('[role="status"]')
+    ).not.toBeNull();
+  });
+
+  it("leaves Motifs and Composition alone when the cloud answers neither (deployed before 2026-12-12)", async () => {
     stubImageDecoding({ decodes: true });
     apiFetchMock.mockResolvedValue(DRAFTED);
     const onFieldEdited = vi.fn();
@@ -445,7 +487,7 @@ describe("Draft from images (spec §14.4)", () => {
     expect(onFieldEdited.mock.calls).toEqual([["technique"], ["avoid"]]);
     expect(
       screen
-        .getByText("Drafted the medium, the technique and what to avoid from your images.")
+        .getByText("Drafted all five fields from your images. Change anything.")
         .closest('[role="status"]')
     ).not.toBeNull();
     // The images stay for another try; the site draft keeps its own label.
@@ -677,7 +719,7 @@ describe("Colors in your images (spec §14.4)", () => {
     expect(onUseColors).not.toHaveBeenCalled();
     expect(
       screen
-        .getByText("Drafted the medium, the technique and what to avoid from your images.")
+        .getByText("Drafted all five fields from your images. Change anything.")
         .closest('[role="status"]')
     ).not.toBeNull();
   });

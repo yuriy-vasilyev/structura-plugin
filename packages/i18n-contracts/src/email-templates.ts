@@ -42,6 +42,7 @@ export const LOCALIZED_EMAIL_TEMPLATE_IDS = [
   "video-ready",
   "workspace-member-update",
   "bank-exhausted",
+  "plan-moved-to-byok",
 ] as const;
 
 /** Union of every localized email template id. */

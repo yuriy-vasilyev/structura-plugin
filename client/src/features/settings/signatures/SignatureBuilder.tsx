@@ -123,26 +123,21 @@ export function SignatureBuilder({
     });
   };
 
-  /** Fills Technique and Avoid with their Drafted marks, and sets the medium when one is given. */
-  const applyDraft = (technique: string, avoid: string, medium?: VisualMedium) => {
-    // Motifs and composition stay as they are: the pass describes a
-    // treatment, not a cast or a framing, so the user fills those.
+  /**
+   * Fills the fields a draft has text for, with their Drafted marks, and sets
+   * the medium when one is given. A field without text stays as it is: the
+   * site draft fills Technique and Avoid only (spec §6), the images draft
+   * all four (§14).
+   */
+  const applyDraft = (texts: Partial<Record<BuilderField, string>>, medium?: VisualMedium) => {
+    const filled = BUILDER_FIELDS.filter((field) => texts[field]);
     onUpdate((current) => ({
       ...current,
       ...(medium ? { medium } : {}),
-      fields: {
-        ...current.fields,
-        ...(technique ? { technique } : {}),
-        ...(avoid ? { avoid } : {}),
-      },
-      drafted: {
-        ...current.drafted,
-        ...(technique ? { technique: true as const } : {}),
-        ...(avoid ? { avoid: true as const } : {}),
-      },
+      fields: { ...current.fields, ...Object.fromEntries(filled.map((field) => [field, texts[field]])) },
+      drafted: { ...current.drafted, ...Object.fromEntries(filled.map((field) => [field, true as const])) },
     }));
-    if (technique) onFieldEdited("technique");
-    if (avoid) onFieldEdited("avoid");
+    filled.forEach((field) => onFieldEdited(field));
   };
 
   const handleDraft = async () => {
@@ -172,7 +167,7 @@ export function SignatureBuilder({
       );
       return;
     }
-    applyDraft(technique, avoid);
+    applyDraft({ technique, avoid });
     setHasDrafted(true);
     setDraftStatus(__("Drafted the technique and what to avoid from your site.", "structura"));
   };
@@ -202,14 +197,21 @@ export function SignatureBuilder({
       errorToast(characterErrorMessage(errorKeyOf(error)) ?? failed);
       return;
     }
-    const technique = typeof answer.technique === "string" ? answer.technique.trim() : "";
-    const avoid = typeof answer.avoid === "string" ? answer.avoid.trim() : "";
-    if (!technique && !avoid) {
+    // Motifs and composition are missing from a cloud deployed before
+    // 2026-12-12 (spec §14.3); a missing or empty text leaves its field alone.
+    const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+    const texts = {
+      technique: text(answer.technique),
+      motifs: text(answer.motifs),
+      composition: text(answer.composition),
+      avoid: text(answer.avoid),
+    };
+    if (!texts.technique && !texts.avoid) {
       setDraftStatus("");
       errorToast(failed);
       return;
     }
-    applyDraft(technique, avoid, media.includes(answer.medium) ? answer.medium : undefined);
+    applyDraft(texts, media.includes(answer.medium) ? answer.medium : undefined);
     // Offered, never applied by the draft: article images may not share the
     // homepage's colours (spec §14.2). A missing palette offers none.
     setImageColors(
@@ -220,9 +222,7 @@ export function SignatureBuilder({
             .slice(0, PALETTE_MAX)
         : []
     );
-    setDraftStatus(
-      __("Drafted the medium, the technique and what to avoid from your images.", "structura")
-    );
+    setDraftStatus(__("Drafted all five fields from your images. Change anything.", "structura"));
   };
 
   /** "Use these colors": the offered colours become the form's palette, unsaved until Save. */

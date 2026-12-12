@@ -421,9 +421,11 @@ class VisualSignatureRoutesTest extends TestCase
         $body     = [
             'success'   => true,
             'medium'    => 'illustration',
-            'technique' => 'Flat vector shapes.',
-            'avoid'     => 'Gradients.',
-            'palette'   => ['#2F6B4F', '#C8553D'],
+            'technique'   => 'Flat vector shapes.',
+            'motifs'      => 'One simplified object, blank rounded tags.',
+            'composition' => 'The object large and centered on a flat ground.',
+            'avoid'       => 'Gradients.',
+            'palette'     => ['#2F6B4F', '#C8553D'],
         ];
         $captured = null;
         $args     = null;

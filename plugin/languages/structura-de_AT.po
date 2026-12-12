@@ -12025,8 +12025,8 @@ msgstr "Aus meiner Website entwerfen"
 msgid "Drafted"
 msgstr "Entworfen"
 
-msgid "Drafted the medium, the technique and what to avoid from your images."
-msgstr "Medium, Technik und Ausschlüsse wurden aus deinen Bildern entworfen."
+msgid "Drafted all five fields from your images. Change anything."
+msgstr "Alle fünf Felder wurden aus deinen Bildern entworfen. Du kannst alles ändern."
 
 msgid "Drafted the technique and what to avoid from your site."
 msgstr "Technik und Ausschlüsse wurden aus deiner Website entworfen."
@@ -12040,8 +12040,8 @@ msgstr "Wird aus deiner Website entworfen."
 msgid "Reading your images"
 msgstr "Deine Bilder werden gelesen"
 
-msgid "Upload up to three images in the style you want. We read the style from them and draft the medium, the technique and what to avoid. The images aren’t stored."
-msgstr "Lade bis zu drei Bilder im gewünschten Stil hoch. Wir lesen den Stil daraus und entwerfen Medium, Technik und Ausschlüsse. Die Bilder werden nicht gespeichert."
+msgid "Upload up to three images in the style you want. We read the style from them and draft all five fields. The images aren’t stored."
+msgstr "Lade bis zu drei Bilder im gewünschten Stil hoch. Wir lesen den Stil daraus und entwerfen alle fünf Felder. Die Bilder werden nicht gespeichert."
 
 msgid "Colors in your images"
 msgstr "Farben in deinen Bildern"

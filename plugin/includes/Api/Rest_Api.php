@@ -7675,8 +7675,10 @@ class Rest_Api
      * images" (specs/visual-signatures.md §14.3). Body: `{ images, media?,
      * locale? }`, one to three JPG, PNG or WebP data URIs the SPA scaled to
      * 1536 px, the media the builder offers and the language of the drafted
-     * text. Answers `{ success, medium, technique, avoid, palette }`, or the
-     * cloud's status and error key (403 `plan_gated` off the builder's plans).
+     * text. Answers `{ success, medium, technique, motifs, composition, avoid,
+     * palette }` as the cloud sent it (motifs and composition since
+     * 2026-12-12), or the cloud's status and error key (403 `plan_gated` off
+     * the builder's plans).
      * The images are read once by the cloud and never logged or stored.
      */
     public function draft_visual_signature_from_images($request)

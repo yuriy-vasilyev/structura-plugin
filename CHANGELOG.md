@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.48.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.47.0...v2.48.0) (2026-12-12)
+
+
+### Features
+
+* **client,plugin:** fill motifs and composition from a draft from images ([5f65062](https://github.com/yuriy-vasilyev/structura-core/commit/5f65062ed5ea1fb5adc8b7b8f907eae3af9d4cf1))
+* **functions:** alert when mail to one of our own inboxes bounces or is suppressed ([e1ea8aa](https://github.com/yuriy-vasilyev/structura-core/commit/e1ea8aa5dbfcd8f8fd069e28313185de7dcaa36a))
+* **functions:** draft all four signature fields from images and measure their colors ([2c9a730](https://github.com/yuriy-vasilyev/structura-core/commit/2c9a7300c292ee4df907246727ae5d730f67db92))
+* **web:** fill motifs and composition from a draft from images ([57f1147](https://github.com/yuriy-vasilyev/structura-core/commit/57f11474f8f9e80c2ace6c1b481c8c46fed78bc9))
+* **www:** rework the SEO content writing Learn page around real examples ([cb55cc4](https://github.com/yuriy-vasilyev/structura-core/commit/cb55cc453c0bb1c7accb5e071dce6af01be7e32f))
+
+
+### Bug Fixes
+
+* **billing:** on a Cloud to BYOK move, send the sites that need an AI key instead of the welcome email ([b86341e](https://github.com/yuriy-vasilyev/structura-core/commit/b86341e32acb3de818dcad74648b46f47f64e102))
+* **functions:** point notice buttons at pages the customer portal has ([d9dd092](https://github.com/yuriy-vasilyev/structura-core/commit/d9dd092d88415ae7cad832f1180e419bed3a8613))
+* **functions:** refuse a post run with no AI key before any work, and name the provider in its notice ([5cc859e](https://github.com/yuriy-vasilyev/structura-core/commit/5cc859eda1a0b1437168049fb1b470a30ebf0ecd))
+* **functions:** wait for the incident write before the Resend webhook answers ([a0071b6](https://github.com/yuriy-vasilyev/structura-core/commit/a0071b69cf942f09d92d02626b1506153810221a))
+* **www:** underline article links only when the link itself is hovered ([9f073ae](https://github.com/yuriy-vasilyev/structura-core/commit/9f073ae89a08617b1684e81b531f5baf0df6b284))
+
 ## [2.47.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.46.0...v2.47.0) (2026-12-08)
 
 
