@@ -12028,6 +12028,21 @@ msgstr "Entworfen"
 msgid "Drafted all five fields from your images. Change anything."
 msgstr "Alle fünf Felder wurden aus deinen Bildern entworfen. Du kannst alles ändern."
 
+msgid "Background"
+msgstr "Hintergrund"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Images are drawn on the lightest color of your palette."
+msgstr "Bilder werden auf der hellsten Farbe deiner Palette gezeichnet."
+
+msgid "Images are drawn on the darkest color of your palette."
+msgstr "Bilder werden auf der dunkelsten Farbe deiner Palette gezeichnet."
+
 msgid "Drafted the technique and what to avoid from your site."
 msgstr "Technik und Ausschlüsse wurden aus deiner Website entworfen."
 

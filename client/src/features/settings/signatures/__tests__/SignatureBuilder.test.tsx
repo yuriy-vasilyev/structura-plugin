@@ -295,6 +295,7 @@ describe("SignatureBuilder", () => {
       "aria-disabled",
       "true"
     );
+    expect(screen.getByRole("radio", { name: "Dark" })).toHaveAttribute("aria-disabled", "true");
     expect(
       screen.getByText("Drafting from your site.", { selector: "[role=status]" })
     ).toBeInTheDocument();
@@ -337,6 +338,48 @@ describe("SignatureBuilder", () => {
     render(<Harness initial={newCustomDraft("Site")} onBack={onBack} />);
     fireEvent.click(screen.getByRole("button", { name: /All signatures/ }));
     expect(onBack).toHaveBeenCalled();
+  });
+
+  describe("Background (spec §15.4)", () => {
+    const background = () => screen.getByRole("radiogroup", { name: "Background" });
+
+    it("sits directly under Medium, Light by default with its help line", () => {
+      render(<Harness initial={newCustomDraft("Site")} />);
+      const medium = screen.getByRole("radiogroup", { name: "Medium" });
+      expect(medium.compareDocumentPosition(background()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        background().compareDocumentPosition(field("Technique")) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      expect(within(background()).getByRole("radio", { name: "Light" })).toHaveAttribute(
+        "aria-checked",
+        "true"
+      );
+      expect(
+        screen.getByText("Images are drawn on the lightest color of your palette.")
+      ).toBeInTheDocument();
+    });
+
+    it("choosing Dark sets the draft's ground and its help line", () => {
+      render(<Harness initial={newCustomDraft("Site")} />);
+      fireEvent.click(within(background()).getByRole("radio", { name: "Dark" }));
+      expect(draftState().ground).toBe("dark");
+      expect(within(background()).getByRole("radio", { name: "Dark" })).toHaveAttribute(
+        "aria-checked",
+        "true"
+      );
+      expect(
+        screen.getByText("Images are drawn on the darkest color of your palette.")
+      ).toBeInTheDocument();
+      expect(screen.queryByText("Images are drawn on the lightest color of your palette.")).toBeNull();
+    });
+
+    it("Draft from my site leaves it alone", async () => {
+      apiFetchMock.mockResolvedValue({ prompt: BLOB });
+      render(<Harness initial={{ ...newCustomDraft("Site"), ground: "dark" }} />);
+      fireEvent.click(screen.getByRole("button", { name: /Draft from my site/ }));
+      await waitFor(() => expect(draftState().drafted).toEqual({ technique: true, avoid: true }));
+      expect(draftState().ground).toBe("dark");
+    });
   });
 });
 
@@ -410,6 +453,7 @@ describe("Draft from images (spec §14.4)", () => {
       "aria-disabled",
       "true"
     );
+    expect(screen.getByRole("radio", { name: "Light" })).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("button", { name: /Draft from my site/ })).toBeDisabled();
     expect(removeImage(1)).toBeDisabled();
     expect(
@@ -493,6 +537,34 @@ describe("Draft from images (spec §14.4)", () => {
     // The images stay for another try; the site draft keeps its own label.
     expect(removeImage(1)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Draft from my site/ })).toBeInTheDocument();
+  });
+
+  it("sets Background from the answer's ground, without a Drafted mark (spec §15.4)", async () => {
+    stubImageDecoding({ decodes: true });
+    apiFetchMock.mockResolvedValue({ ...FOUR_FIELDS, ground: "dark" });
+    render(<Harness initial={newCustomDraft("Site")} />);
+    fireEvent.click(imagesToggle());
+    await pickScaled(new File(["x"], "a.jpg", { type: "image/jpeg" }), 1);
+
+    fireEvent.click(draftButton());
+
+    await waitFor(() => expect(draftState().ground).toBe("dark"));
+    expect(screen.getByRole("radio", { name: "Dark" })).toHaveAttribute("aria-checked", "true");
+    expect(draftState().drafted).toEqual({ technique: true, motifs: true, composition: true, avoid: true });
+    expect(screen.getAllByText("Drafted")).toHaveLength(4);
+  });
+
+  it("keeps a chosen Background when the cloud answers no ground (deployed before 2026-12-12)", async () => {
+    stubImageDecoding({ decodes: true });
+    apiFetchMock.mockResolvedValue(FOUR_FIELDS);
+    render(<Harness initial={{ ...newCustomDraft("Site"), ground: "dark" }} />);
+    fireEvent.click(imagesToggle());
+    await pickScaled(new File(["x"], "a.jpg", { type: "image/jpeg" }), 1);
+
+    fireEvent.click(draftButton());
+
+    await waitFor(() => expect(field("Technique")).toHaveValue(FOUR_FIELDS.technique));
+    expect(draftState().ground).toBe("dark");
   });
 
   it("sends only Illustration and 3D render while a recurring character is chosen", async () => {

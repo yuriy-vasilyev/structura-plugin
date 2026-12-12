@@ -322,6 +322,12 @@ logs, and settings unless you explicitly turn the toggle on first.
 
 == Changelog ==
 
+= 2.49.0 =
+* New: your own signature has a Background choice, Light or Dark. Dark
+  draws every image on the darkest color of your palette instead of the
+  lightest. "Draft from images" sets it from your samples, so a series
+  on a dark background stays dark.
+
 = 2.48.0 =
 * Improved: "Draft from images" on the Visuals page fills all five
   fields of your own signature, Motifs and Composition included, so the
@@ -640,6 +646,10 @@ repository:
 [github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md](https://github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md)
 
 == Upgrade Notice ==
+
+= 2.49.0 =
+Your own signature can now draw on a dark background. Safe upgrade. No
+database migrations.
 
 = 2.48.0 =
 "Draft from images" now fills all five fields of your own signature.

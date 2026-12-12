@@ -564,6 +564,8 @@ export interface DraftSignatureFromImagesResult {
   avoid: string;
   /** Up to six `#RRGGBB` colours measured from the samples, accent first; missing reads as none. */
   palette?: string[];
+  /** The samples' ground (spec §15.2); missing from a cloud deployed before 2026-12-12. */
+  ground?: "light" | "dark";
 }
 
 /**

@@ -7525,7 +7525,9 @@ class Rest_Api
      * id against its library. A custom one keeps its name, medium and four
      * text fields, trimmed to the cloud's caps (80 and 1,000 characters,
      * `functions/src/visualSignatures/choice.ts`); the cloud refuses an empty
-     * field, so this refuses it first.
+     * field, so this refuses it first. Its `ground` (§15.3) passes through
+     * when it is `light` or `dark` and is refused as any other value; absent
+     * stays absent, and the cloud then keeps the stored signature's ground.
      *
      * @param mixed $raw Whatever the SPA sent under `signature`.
      * @return array<string, mixed>|null|\WP_Error
@@ -7569,6 +7571,12 @@ class Rest_Api
                     return $invalid;
                 }
                 $signature[$field] = $value;
+            }
+            if (array_key_exists('ground', $raw)) {
+                if ( ! in_array($raw['ground'], ['light', 'dark'], true)) {
+                    return $invalid;
+                }
+                $signature['ground'] = $raw['ground'];
             }
             return $signature;
         }
@@ -7676,9 +7684,9 @@ class Rest_Api
      * locale? }`, one to three JPG, PNG or WebP data URIs the SPA scaled to
      * 1536 px, the media the builder offers and the language of the drafted
      * text. Answers `{ success, medium, technique, motifs, composition, avoid,
-     * palette }` as the cloud sent it (motifs and composition since
-     * 2026-12-12), or the cloud's status and error key (403 `plan_gated` off
-     * the builder's plans).
+     * palette, ground }` as the cloud sent it (motifs, composition and
+     * ground, `light` or `dark`, since 2026-12-12), or the cloud's status and
+     * error key (403 `plan_gated` off the builder's plans).
      * The images are read once by the cloud and never logged or stored.
      */
     public function draft_visual_signature_from_images($request)

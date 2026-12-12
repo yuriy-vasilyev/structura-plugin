@@ -32,6 +32,9 @@ export interface SignatureMeta {
   thumbnail: { small: string; large: string };
 }
 
+/** What a custom signature draws on (specs/visual-signatures.md §15): the lightest palette colour or the darkest. */
+export type SignatureGround = "light" | "dark";
+
 /** A preset's signature choice (specs/visual-signatures.md §4). Absent on a preset ⇒ kind `free`. */
 export type VisualSignatureChoice =
   | { kind: "curated"; id: SignatureId; version: number }
@@ -43,4 +46,6 @@ export type VisualSignatureChoice =
       motifs: string;
       composition: string;
       avoid: string;
+      /** Absent means light: every signature saved before 2026-12-12 (§15.3). */
+      ground?: SignatureGround;
     };

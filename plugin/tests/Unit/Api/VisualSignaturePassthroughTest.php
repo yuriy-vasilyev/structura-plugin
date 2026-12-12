@@ -201,6 +201,41 @@ class VisualSignaturePassthroughTest extends TestCase
         );
     }
 
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public function grounds(): array
+    {
+        return [
+            'light' => ['light'],
+            'dark'  => ['dark'],
+        ];
+    }
+
+    /**
+     * A custom signature's Background (specs/visual-signatures.md §15.3).
+     *
+     * @test
+     * @dataProvider grounds
+     */
+    public function it_forwards_the_ground_of_a_custom_signature(string $ground): void
+    {
+        $content = $this->forward_update([
+            'signature' => $this->custom_signature(['ground' => $ground]),
+        ]);
+
+        $this->assertSame($ground, $content['signature']['ground']);
+    }
+
+    /** @test */
+    public function it_leaves_out_a_ground_the_caller_did_not_send(): void
+    {
+        $content = $this->forward_update(['signature' => $this->custom_signature()]);
+
+        // An older SPA sends none; the cloud keeps the stored ground then.
+        $this->assertArrayNotHasKey('ground', $content['signature']);
+    }
+
     /** @test */
     public function it_caps_a_custom_name_at_eighty_characters(): void
     {
@@ -271,6 +306,7 @@ class VisualSignaturePassthroughTest extends TestCase
             'custom without a name'    => [['name' => '   ']],
             'custom with empty motifs' => [['motifs' => '']],
             'custom with a list field' => [['avoid' => ['text']]],
+            'custom with a bad ground' => [['ground' => 'black']],
         ];
     }
 

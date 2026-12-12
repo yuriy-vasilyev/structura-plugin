@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.49.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.48.0...v2.49.0) (2026-12-12)
+
+
+### Features
+
+* **client,plugin:** add the Background choice to the custom signature builder ([8e0231a](https://github.com/yuriy-vasilyev/structura-core/commit/8e0231ae1cc34d87faccad58262ad74d7dc0771e))
+* **functions:** let a custom signature draw on a dark background ([70e3a35](https://github.com/yuriy-vasilyev/structura-core/commit/70e3a35f920903c753f54538da8f3a52c126a5df))
+* **web:** add the Background choice to the custom signature builder ([6809cc7](https://github.com/yuriy-vasilyev/structura-core/commit/6809cc7adf05767678a28dc84441084f53bc6dc9))
+
 ## [2.48.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.47.0...v2.48.0) (2026-12-12)
 
 

@@ -11943,6 +11943,21 @@ msgstr "Redactado"
 msgid "Drafted all five fields from your images. Change anything."
 msgstr "Hemos redactado los cinco campos a partir de tus imágenes. Cambia lo que quieras."
 
+msgid "Background"
+msgstr "Fondo"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Images are drawn on the lightest color of your palette."
+msgstr "Las imágenes se dibujan sobre el color más claro de tu paleta."
+
+msgid "Images are drawn on the darkest color of your palette."
+msgstr "Las imágenes se dibujan sobre el color más oscuro de tu paleta."
+
 msgid "Drafted the technique and what to avoid from your site."
 msgstr "Hemos redactado la técnica y lo que hay que evitar a partir de tu sitio."
 

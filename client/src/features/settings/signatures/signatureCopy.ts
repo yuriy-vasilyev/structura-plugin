@@ -5,7 +5,7 @@
  * (spec §3). "Signature" in headings, "style" in running text.
  */
 import { __ } from "@wordpress/i18n";
-import type { SignatureId } from "@structura/visual-signatures";
+import type { SignatureGround, SignatureId } from "@structura/visual-signatures";
 
 import type { VisualMedium } from "../api/useVisualPresets";
 import type { BuilderField } from "./signatureModel";
@@ -64,6 +64,18 @@ export const MEDIUM_HELP: Record<VisualMedium, string> = {
   photography: __("Real photographs of one subject.", "structura"),
   illustration: __("Drawn images: line, shape and flat color.", "structura"),
   "3d_render": __("Rendered objects and figures with real materials and light.", "structura"),
+};
+
+/** The builder's Background options. */
+export const GROUND_LABEL: Record<SignatureGround, string> = {
+  light: __("Light", "structura"),
+  dark: __("Dark", "structura"),
+};
+
+/** The help line under the builder's Background control. */
+export const GROUND_HELP: Record<SignatureGround, string> = {
+  light: __("Images are drawn on the lightest color of your palette.", "structura"),
+  dark: __("Images are drawn on the darkest color of your palette.", "structura"),
 };
 
 /** Label, help line and placeholder of each builder field. */

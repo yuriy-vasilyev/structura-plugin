@@ -105,6 +105,28 @@ describe("signatureRefOf: the same ref as the cloud's signatureRefFor", () => {
     });
   });
 
+  // Spec §15.3: the ground joins the hash only when dark, so every sheet
+  // drawn before 2026-12-12 keeps its ref and Dark asks for a new sheet.
+  it("adds the ground to the hash only when it is dark", async () => {
+    const signature = {
+      kind: "custom" as const,
+      name: "Pulse sketchbook",
+      medium: "illustration" as const,
+      technique: "Black ink linework, one flat fill color",
+      motifs: "Garden tools",
+      composition: "One object, centred",
+      avoid: "Text",
+    };
+    expect(await signatureRefOf({ ...signature, ground: "light" })).toEqual({
+      kind: "custom",
+      hash: "8a22e2be13ca448e78f39248f9c6511e0a5556a3212dba86b9e0c0b1de13f82f",
+    });
+    expect(await signatureRefOf({ ...signature, ground: "dark" })).toEqual({
+      kind: "custom",
+      hash: "f9ba963dae73bcb26a20b62e364c66f5d9616075300cbae3ddf0cf21d9dd2ffb",
+    });
+  });
+
   it("compares refs by id and version, or by hash", () => {
     expect(
       sameSignatureRef(

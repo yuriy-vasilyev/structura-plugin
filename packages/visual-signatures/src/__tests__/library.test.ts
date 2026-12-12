@@ -66,6 +66,36 @@ describe("palette roles", () => {
     expect(resolvePaletteRoles(undefined, ["primary"])).toEqual({ primary: NEUTRAL_PALETTE.primary });
   });
 
+  // specs/visual-signatures.md §15: a dark ground. Samples on a dark green
+  // ground (2026-12-12) drafted into a signature that drew on pale mint.
+  it("swaps background and ink on a dark ground and rebuilds the surface from them", () => {
+    expect(resolvePaletteRoles(BRAND, ["background", "surface", "primary", "accent", "ink"], "dark")).toEqual({
+      accent: "#2F6B4F",
+      primary: "#C8553D",
+      background: "#1F2A24",
+      ink: "#F2E8CF",
+      surface: mix("#1F2A24", "#F2E8CF", 0.07),
+    });
+  });
+
+  it("derives a dark background and a light ink from the accent when the brand has neither", () => {
+    const roles = resolvePaletteRoles(["#4C3EE8", "#818CF8"], ["background", "ink", "accent"], "dark");
+    expect(roles.accent).toBe("#4C3EE8");
+    expect(luminance(roles.background!)).toBeLessThan(0.05);
+    expect(luminance(roles.ink!)).toBeGreaterThan(0.8);
+  });
+
+  it("swaps the neutral set the same way, and treats light as no ground at all", () => {
+    expect(resolvePaletteRoles([], ["background", "surface", "ink", "accent"], "dark")).toEqual({
+      background: NEUTRAL_PALETTE.ink,
+      ink: NEUTRAL_PALETTE.background,
+      surface: mix(NEUTRAL_PALETTE.ink, NEUTRAL_PALETTE.background, 0.07),
+      accent: NEUTRAL_PALETTE.accent,
+    });
+    const all = ["background", "surface", "primary", "accent", "ink"] as const;
+    expect(resolvePaletteRoles(BRAND, all, "light")).toEqual(resolvePaletteRoles(BRAND, all));
+  });
+
   it("is deterministic and upper-cases hexes", () => {
     const a = resolvePaletteRoles(["#2f6b4f", "#c8553d"], ["accent", "primary", "surface"]);
     const b = resolvePaletteRoles(["#2F6B4F", "#C8553D"], ["accent", "primary", "surface"]);

@@ -9,6 +9,7 @@ import {
   getSignatureMeta,
   HOUSE_SIGNATURE_ID,
   VISUAL_SIGNATURES,
+  type SignatureGround,
   type SignatureId,
   type SignatureMeta,
   type VisualSignatureChoice,
@@ -37,6 +38,8 @@ export interface CustomSignatureDraft {
   name: string;
   /** Photography, illustration or 3D render; the user's choice, which "Draft from images" also sets (spec §14.2). */
   medium: VisualMedium;
+  /** Background: what every image is drawn on; "Draft from images" also sets it (spec §15). */
+  ground: SignatureGround;
   /** Technique, motifs, composition and avoid; each required to save. */
   fields: Record<BuilderField, string>;
   /** Fields a draft (from the site or from images) filled; each mark clears on that field's first edit. */
@@ -94,14 +97,17 @@ export function customDraftFromChoice(
 ): CustomSignatureDraft | null {
   if (choice?.kind !== "custom") return null;
   const { name, medium, technique, motifs, composition, avoid } = choice;
-  return { name, medium, fields: { technique, motifs, composition, avoid }, drafted: {} };
+  // Absent on every signature saved before 2026-12-12, which renders light (spec §15.3).
+  const ground = choice.ground ?? "light";
+  return { name, medium, ground, fields: { technique, motifs, composition, avoid }, drafted: {} };
 }
 
-/** A new builder draft: named after the site, photography, empty fields. */
+/** A new builder draft: named after the site, photography on a light ground, empty fields. */
 export function newCustomDraft(siteName: string): CustomSignatureDraft {
   return {
     name: siteName,
     medium: "photography",
+    ground: "light",
     fields: { technique: "", motifs: "", composition: "", avoid: "" },
     drafted: {},
   };
@@ -137,12 +143,16 @@ export function signatureForSelection(
       motifs: custom.fields.motifs.trim(),
       composition: custom.fields.composition.trim(),
       avoid: custom.fields.avoid.trim(),
+      ground: custom.ground,
     };
   }
   return null;
 }
 
-/** Whether two stored signatures are the same choice; none and `null` both mean the free prompt. */
+/**
+ * Whether two stored signatures are the same choice; none and `null` both
+ * mean the free prompt, and a custom one without a ground is light.
+ */
 export function sameSignature(
   a: VisualSignatureChoice | null | undefined,
   b: VisualSignatureChoice | null | undefined
@@ -153,7 +163,8 @@ export function sameSignature(
     return (
       a.name === b.name &&
       a.medium === b.medium &&
-      BUILDER_FIELDS.every((field) => a[field] === b[field])
+      BUILDER_FIELDS.every((field) => a[field] === b[field]) &&
+      (a.ground ?? "light") === (b.ground ?? "light")
     );
   }
   return false;

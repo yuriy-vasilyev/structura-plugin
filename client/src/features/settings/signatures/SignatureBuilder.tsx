@@ -1,7 +1,7 @@
 /**
- * "Your own signature" (visual-signatures handoff §3.5; spec §6, §8, §14):
- * the builder that replaces the picker grid. Name, Medium, four fields with
- * help lines and phrase chips, "Draft from my site", which drafts Technique
+ * "Your own signature" (visual-signatures handoff §3.5; spec §6, §8, §14, §15):
+ * the builder that replaces the picker grid. Name, Medium, Background, four
+ * fields with help lines and phrase chips, "Draft from my site", which drafts Technique
  * and Avoid from the site in the chosen medium and never sets the medium,
  * and "Draft from images", which drafts the medium too from sample images
  * and offers the colours it read from them for the form's palette.
@@ -10,7 +10,7 @@ import { useId, useState, type RefObject } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { ArrowLeft, Images, Sparkles } from "lucide-react";
 import { Badge, Button, InputField, Tabs, TextArea, ToggleChip, useToast } from "@structura/ui";
-import { normaliseHex } from "@structura/visual-signatures";
+import { normaliseHex, type SignatureGround } from "@structura/visual-signatures";
 
 import { useMagicSuggest } from "@/hooks/useMagicSuggest";
 import type { AIProvider } from "@/features/campaigns/types";
@@ -24,7 +24,14 @@ import {
 import { characterErrorMessage, errorKeyOf } from "../api/visualCharacterErrors";
 import { ImageDraftPanel } from "./ImageDraftPanel";
 import { useSampleImages } from "./useSampleImages";
-import { BUILDER_CHIPS, FIELD_COPY, MEDIUM_HELP, mediumLabel } from "./signatureCopy";
+import {
+  BUILDER_CHIPS,
+  FIELD_COPY,
+  GROUND_HELP,
+  GROUND_LABEL,
+  MEDIUM_HELP,
+  mediumLabel,
+} from "./signatureCopy";
 import {
   addPhrase,
   BUILDER_FIELDS,
@@ -37,6 +44,7 @@ import {
 } from "./signatureModel";
 
 const MEDIA: VisualMedium[] = ["photography", "illustration", "3d_render"];
+const GROUNDS: SignatureGround[] = ["light", "dark"];
 
 /** German capitalises nouns, so an added chip keeps its first letter. */
 function chipKeepsCase(): boolean {
@@ -125,15 +133,20 @@ export function SignatureBuilder({
 
   /**
    * Fills the fields a draft has text for, with their Drafted marks, and sets
-   * the medium when one is given. A field without text stays as it is: the
-   * site draft fills Technique and Avoid only (spec §6), the images draft
-   * all four (§14).
+   * the medium and the ground when given. A field without text stays as it
+   * is: the site draft fills Technique and Avoid only (spec §6), the images
+   * draft all four (§14).
    */
-  const applyDraft = (texts: Partial<Record<BuilderField, string>>, medium?: VisualMedium) => {
+  const applyDraft = (
+    texts: Partial<Record<BuilderField, string>>,
+    medium?: VisualMedium,
+    ground?: SignatureGround
+  ) => {
     const filled = BUILDER_FIELDS.filter((field) => texts[field]);
     onUpdate((current) => ({
       ...current,
       ...(medium ? { medium } : {}),
+      ...(ground ? { ground } : {}),
       fields: { ...current.fields, ...Object.fromEntries(filled.map((field) => [field, texts[field]])) },
       drafted: { ...current.drafted, ...Object.fromEntries(filled.map((field) => [field, true as const])) },
     }));
@@ -211,7 +224,11 @@ export function SignatureBuilder({
       errorToast(failed);
       return;
     }
-    applyDraft(texts, media.includes(answer.medium) ? answer.medium : undefined);
+    // A cloud deployed before 2026-12-12 answers no ground; the owner's
+    // choice stays then (spec §15.3).
+    const ground =
+      answer.ground === "light" || answer.ground === "dark" ? answer.ground : undefined;
+    applyDraft(texts, media.includes(answer.medium) ? answer.medium : undefined, ground);
     // Offered, never applied by the draft: article images may not share the
     // homepage's colours (spec §14.2). A missing palette offers none.
     setImageColors(
@@ -336,6 +353,25 @@ export function SignatureBuilder({
         />
         <p className="m-0! text-xs text-neutral-500 dark:text-neutral-400">
           {MEDIUM_HELP[draft.medium]}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-bold text-neutral-900 dark:text-white">
+          {__("Background", "structura")}
+        </span>
+        <Tabs
+          semantics="radio"
+          aria-label={__("Background", "structura")}
+          items={GROUNDS.map((ground) => ({ id: ground, label: GROUND_LABEL[ground] }))}
+          value={draft.ground}
+          onChange={(ground) =>
+            onUpdate((current) => ({ ...current, ground: ground as SignatureGround }))
+          }
+          disabled={busy}
+        />
+        <p className="m-0! text-xs text-neutral-500 dark:text-neutral-400">
+          {GROUND_HELP[draft.ground]}
         </p>
       </div>
 

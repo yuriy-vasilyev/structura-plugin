@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T11:41:19+00:00\n"
+"POT-Creation-Date: 2026-12-12T12:54:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: structura\n"
@@ -628,27 +628,27 @@ msgid "Failed to bind visual preset."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5407
-#: plugin/includes/Api/Rest_Api.php:7951
+#: plugin/includes/Api/Rest_Api.php:7959
 msgid "Failed to fork persona."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5418
-#: plugin/includes/Api/Rest_Api.php:7962
+#: plugin/includes/Api/Rest_Api.php:7970
 msgid "Failed to set default persona."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5428
-#: plugin/includes/Api/Rest_Api.php:7993
+#: plugin/includes/Api/Rest_Api.php:8001
 msgid "Failed to list workspace keys."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5439
-#: plugin/includes/Api/Rest_Api.php:8004
+#: plugin/includes/Api/Rest_Api.php:8012
 msgid "Credential id and provider are required."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:5442
-#: plugin/includes/Api/Rest_Api.php:8007
+#: plugin/includes/Api/Rest_Api.php:8015
 msgid "Failed to bind workspace key."
 msgstr ""
 
@@ -1475,70 +1475,70 @@ msgstr ""
 msgid "Failed to turn on preparing ahead."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7488 plugin/includes/Api/Rest_Api.php:7777
-#: plugin/includes/Api/Rest_Api.php:7825 plugin/includes/Api/Rest_Api.php:7860
+#: plugin/includes/Api/Rest_Api.php:7488 plugin/includes/Api/Rest_Api.php:7785
+#: plugin/includes/Api/Rest_Api.php:7833 plugin/includes/Api/Rest_Api.php:7868
 msgid "Invalid character details."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7538
+#: plugin/includes/Api/Rest_Api.php:7540
 msgid "Invalid visual signature."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7612
+#: plugin/includes/Api/Rest_Api.php:7620
 msgid "Could not read your site right now."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7670
+#: plugin/includes/Api/Rest_Api.php:7678
 msgid "The preview did not render."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7697
+#: plugin/includes/Api/Rest_Api.php:7705
 msgid "Add one to three images."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7701 plugin/includes/Api/Rest_Api.php:7780
+#: plugin/includes/Api/Rest_Api.php:7709 plugin/includes/Api/Rest_Api.php:7788
 msgid "This image is larger than 10 MB. Use a smaller one."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7705 plugin/includes/Api/Rest_Api.php:7783
+#: plugin/includes/Api/Rest_Api.php:7713 plugin/includes/Api/Rest_Api.php:7791
 msgid "This file type can’t be used. Use a JPG, PNG or WebP image."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7729
+#: plugin/includes/Api/Rest_Api.php:7737
 msgid ""
 "Couldn’t draft from your images right now. Try again, or fill the fields "
 "yourself."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7791
+#: plugin/includes/Api/Rest_Api.php:7799
 msgid "The image didn’t upload. Try again in a moment."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7808
+#: plugin/includes/Api/Rest_Api.php:7816
 msgid "The image couldn’t be removed. Try again in a moment."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7837
+#: plugin/includes/Api/Rest_Api.php:7845
 msgid "The description could not be drafted."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7877
+#: plugin/includes/Api/Rest_Api.php:7885
 msgid "The sheet didn’t finish. Try again in a moment."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7893
+#: plugin/includes/Api/Rest_Api.php:7901
 msgid "The sheet could not be approved."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7910
+#: plugin/includes/Api/Rest_Api.php:7918
 msgid "The character could not be removed."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7974
+#: plugin/includes/Api/Rest_Api.php:7982
 msgid "Failed to add persona to this site."
 msgstr ""
 
-#: plugin/includes/Api/Rest_Api.php:7983
+#: plugin/includes/Api/Rest_Api.php:7991
 msgid "Failed to remove persona from this site."
 msgstr ""
 
@@ -4356,7 +4356,7 @@ msgstr ""
 
 #: client/src/features/campaigns/components/SuggestStrategySection.tsx:158
 #: client/src/features/settings/character/CharacterIntake.tsx:252
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:308
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:325
 msgid "Name"
 msgstr ""
 
@@ -5277,8 +5277,8 @@ msgstr ""
 
 #: client/src/features/campaigns/components/steps/keywordBankLabels.ts:125
 #: client/src/features/campaigns/labels.ts:119
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:325
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:329
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:342
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:346
 msgid "Medium"
 msgstr ""
 
@@ -10383,7 +10383,7 @@ msgid "Use a JPG, PNG or WebP image."
 msgstr ""
 
 #: client/src/features/settings/character/UploadSlot.tsx:128
-#: client/src/features/settings/character/visualCharacter.ts:210
+#: client/src/features/settings/character/visualCharacter.ts:211
 msgid "View your image %d larger"
 msgstr ""
 
@@ -10511,7 +10511,7 @@ msgstr ""
 msgid "%s was removed."
 msgstr ""
 
-#: client/src/features/settings/character/visualCharacter.ts:197
+#: client/src/features/settings/character/visualCharacter.ts:198
 msgid ""
 "Character sheet of %1$s in %2$s: front, three-quarter and back views, and "
 "two close-ups of the face, neutral and smiling."
@@ -11326,7 +11326,7 @@ msgid "Accent"
 msgstr ""
 
 #: client/src/features/settings/signatures/BrandPaletteField.tsx:287
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:369
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:405
 #: client/src/utils/chipListLabels.ts:16
 msgid "Add"
 msgstr ""
@@ -11350,7 +11350,7 @@ msgid ""
 msgstr ""
 
 #: client/src/features/settings/signatures/ImageDraftPanel.tsx:57
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:285
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:302
 msgid "Draft from images"
 msgstr ""
 
@@ -11361,7 +11361,7 @@ msgid ""
 msgstr ""
 
 #: client/src/features/settings/signatures/ImageDraftPanel.tsx:93
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:185
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:198
 msgid "Reading your images"
 msgstr ""
 
@@ -11378,75 +11378,80 @@ msgctxt "verb"
 msgid "Draft"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:144
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:157
 msgid "Drafting from your site."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:163
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:176
 msgid ""
 "Couldn’t draft from your site right now. Try again, or fill the fields "
 "yourself."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:172
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:185
 msgid "Drafted the technique and what to avoid from your site."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:225
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:242
 msgid "Drafted all five fields from your images. Change anything."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:231
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:248
 msgid "Applied the colors from your images."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:234
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:251
 msgid "Fill this in to save the signature."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:241
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:258
 msgid "All signatures"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:253
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:270
 msgid "Your own signature"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:256
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:273
 msgid ""
 "Five fields fix the look of every image. Draft them from your site or from "
 "images, then change anything."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:272
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:289
 msgid "Drafting from your site"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:274
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:291
 msgid "Draft again"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:275
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:292
 msgid "Draft from my site"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:309
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:326
 msgid "For example: Northfield sketchbook"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:310
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:327
 msgid "Shown on its card in your library."
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:313
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:330
 msgid "Name this signature to save it."
 msgstr ""
 
 #: client/src/features/settings/signatures/SignatureBuilder.tsx:361
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:365
+msgid "Background"
+msgstr ""
+
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:397
 msgid "Drafted"
 msgstr ""
 
-#: client/src/features/settings/signatures/SignatureBuilder.tsx:379
+#: client/src/features/settings/signatures/SignatureBuilder.tsx:415
 msgid "Add “%1$s” to %2$s"
 msgstr ""
 
@@ -11617,247 +11622,263 @@ msgstr ""
 msgid "Rendered objects and figures with real materials and light."
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:75
-msgid "Technique"
+#: client/src/features/settings/signatures/signatureCopy.ts:71
+msgid "Light"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:76
-msgid "Materials, line and light: how the images are made."
+#: client/src/features/settings/signatures/signatureCopy.ts:72
+msgid "Dark"
 msgstr ""
 
 #: client/src/features/settings/signatures/signatureCopy.ts:77
+msgid "Images are drawn on the lightest color of your palette."
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:78
+msgid "Images are drawn on the darkest color of your palette."
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:87
+msgid "Technique"
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:88
+msgid "Materials, line and light: how the images are made."
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:89
 msgid "For example: soft window light, shallow depth of field, muted color"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:83
+#: client/src/features/settings/signatures/signatureCopy.ts:95
 msgid "Motifs"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:84
+#: client/src/features/settings/signatures/signatureCopy.ts:96
 msgid ""
 "The recurring cast and objects that make your posts feel like one series."
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:88
+#: client/src/features/settings/signatures/signatureCopy.ts:100
 msgid "For example: one real garden tool, hands at work"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:91
+#: client/src/features/settings/signatures/signatureCopy.ts:103
 msgid "Composition"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:92
+#: client/src/features/settings/signatures/signatureCopy.ts:104
 msgid "Framing, background, angle and empty space."
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:93
+#: client/src/features/settings/signatures/signatureCopy.ts:105
 msgid "For example: one object centered on a plain background"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:96
+#: client/src/features/settings/signatures/signatureCopy.ts:108
 msgid "Avoid"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:97
+#: client/src/features/settings/signatures/signatureCopy.ts:109
 msgid "Anything that would break the look."
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:98
+#: client/src/features/settings/signatures/signatureCopy.ts:110
 msgid "For example: text, desks and laptops, busy backgrounds"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:106
+#: client/src/features/settings/signatures/signatureCopy.ts:118
 msgid "Soft window light"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:107
+#: client/src/features/settings/signatures/signatureCopy.ts:119
 msgid "Shallow depth of field"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:108
+#: client/src/features/settings/signatures/signatureCopy.ts:120
 msgid "Muted film color"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:109
+#: client/src/features/settings/signatures/signatureCopy.ts:121
 msgid "Seamless backdrop"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:110
+#: client/src/features/settings/signatures/signatureCopy.ts:122
 msgid "Soft shadows"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:113
+#: client/src/features/settings/signatures/signatureCopy.ts:125
 msgid "One real object"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:114
+#: client/src/features/settings/signatures/signatureCopy.ts:126
 msgid "Hands at work"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:115
+#: client/src/features/settings/signatures/signatureCopy.ts:127
 msgid "Plants and soil"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:116
+#: client/src/features/settings/signatures/signatureCopy.ts:128
 msgid "Tools on a table"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:117
+#: client/src/features/settings/signatures/signatureCopy.ts:129
 msgid "Outdoor places"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:120
+#: client/src/features/settings/signatures/signatureCopy.ts:132
 msgid "One subject, centered"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:121
+#: client/src/features/settings/signatures/signatureCopy.ts:133
 msgid "Plain background"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:122
-#: client/src/features/settings/signatures/signatureCopy.ts:182
+#: client/src/features/settings/signatures/signatureCopy.ts:134
+#: client/src/features/settings/signatures/signatureCopy.ts:194
 msgid "Eye level"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:123
-#: client/src/features/settings/signatures/signatureCopy.ts:153
-#: client/src/features/settings/signatures/signatureCopy.ts:183
+#: client/src/features/settings/signatures/signatureCopy.ts:135
+#: client/src/features/settings/signatures/signatureCopy.ts:165
+#: client/src/features/settings/signatures/signatureCopy.ts:195
 msgid "Lots of empty space"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:124
-#: client/src/features/settings/signatures/signatureCopy.ts:154
+#: client/src/features/settings/signatures/signatureCopy.ts:136
+#: client/src/features/settings/signatures/signatureCopy.ts:166
 msgid "Seen from above"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:127
-#: client/src/features/settings/signatures/signatureCopy.ts:157
-#: client/src/features/settings/signatures/signatureCopy.ts:187
+#: client/src/features/settings/signatures/signatureCopy.ts:139
+#: client/src/features/settings/signatures/signatureCopy.ts:169
+#: client/src/features/settings/signatures/signatureCopy.ts:199
 msgid "Text and lettering"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:128
+#: client/src/features/settings/signatures/signatureCopy.ts:140
 msgid "Posed stock people"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:129
-#: client/src/features/settings/signatures/signatureCopy.ts:159
-#: client/src/features/settings/signatures/signatureCopy.ts:189
+#: client/src/features/settings/signatures/signatureCopy.ts:141
+#: client/src/features/settings/signatures/signatureCopy.ts:171
+#: client/src/features/settings/signatures/signatureCopy.ts:201
 msgid "Desks and laptops"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:130
-#: client/src/features/settings/signatures/signatureCopy.ts:161
-#: client/src/features/settings/signatures/signatureCopy.ts:190
+#: client/src/features/settings/signatures/signatureCopy.ts:142
+#: client/src/features/settings/signatures/signatureCopy.ts:173
+#: client/src/features/settings/signatures/signatureCopy.ts:202
 msgid "Busy backgrounds"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:131
+#: client/src/features/settings/signatures/signatureCopy.ts:143
 msgid "Heavy filters"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:136
+#: client/src/features/settings/signatures/signatureCopy.ts:148
 msgid "Black ink linework"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:137
+#: client/src/features/settings/signatures/signatureCopy.ts:149
 msgid "One flat fill color"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:138
+#: client/src/features/settings/signatures/signatureCopy.ts:150
 msgid "Visible paper grain"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:139
+#: client/src/features/settings/signatures/signatureCopy.ts:151
 msgid "Hand-drawn wobble"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:140
+#: client/src/features/settings/signatures/signatureCopy.ts:152
 msgid "No shading"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:143
+#: client/src/features/settings/signatures/signatureCopy.ts:155
 msgid "Small figures at work"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:144
-#: client/src/features/settings/signatures/signatureCopy.ts:174
+#: client/src/features/settings/signatures/signatureCopy.ts:156
+#: client/src/features/settings/signatures/signatureCopy.ts:186
 msgid "Oversized everyday objects"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:145
+#: client/src/features/settings/signatures/signatureCopy.ts:157
 msgid "Plants and leaves"
-msgstr ""
-
-#: client/src/features/settings/signatures/signatureCopy.ts:146
-#: client/src/features/settings/signatures/signatureCopy.ts:176
-msgid "Simple tools"
-msgstr ""
-
-#: client/src/features/settings/signatures/signatureCopy.ts:147
-msgid "Hands holding one object"
-msgstr ""
-
-#: client/src/features/settings/signatures/signatureCopy.ts:150
-#: client/src/features/settings/signatures/signatureCopy.ts:180
-msgid "One hero object, centered"
-msgstr ""
-
-#: client/src/features/settings/signatures/signatureCopy.ts:151
-msgid "Flat color background"
-msgstr ""
-
-#: client/src/features/settings/signatures/signatureCopy.ts:152
-msgid "Seen straight on"
 msgstr ""
 
 #: client/src/features/settings/signatures/signatureCopy.ts:158
 #: client/src/features/settings/signatures/signatureCopy.ts:188
-msgid "Photorealistic people"
+msgid "Simple tools"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:160
-#: client/src/features/settings/signatures/signatureCopy.ts:191
-msgid "Gradients"
+#: client/src/features/settings/signatures/signatureCopy.ts:159
+msgid "Hands holding one object"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:166
-msgid "Matte clay materials"
+#: client/src/features/settings/signatures/signatureCopy.ts:162
+#: client/src/features/settings/signatures/signatureCopy.ts:192
+msgid "One hero object, centered"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:167
-msgid "Soft studio light"
+#: client/src/features/settings/signatures/signatureCopy.ts:163
+msgid "Flat color background"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:168
-msgid "Tilt-shift depth"
-msgstr ""
-
-#: client/src/features/settings/signatures/signatureCopy.ts:169
-msgid "Glass and matte surfaces"
+#: client/src/features/settings/signatures/signatureCopy.ts:164
+msgid "Seen straight on"
 msgstr ""
 
 #: client/src/features/settings/signatures/signatureCopy.ts:170
-msgid "No reflections"
+#: client/src/features/settings/signatures/signatureCopy.ts:200
+msgid "Photorealistic people"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:173
-msgid "Tiny workers"
+#: client/src/features/settings/signatures/signatureCopy.ts:172
+#: client/src/features/settings/signatures/signatureCopy.ts:203
+msgid "Gradients"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:175
-msgid "Floating shapes"
+#: client/src/features/settings/signatures/signatureCopy.ts:178
+msgid "Matte clay materials"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:177
-msgid "Stacked blocks"
+#: client/src/features/settings/signatures/signatureCopy.ts:179
+msgid "Soft studio light"
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:180
+msgid "Tilt-shift depth"
 msgstr ""
 
 #: client/src/features/settings/signatures/signatureCopy.ts:181
+msgid "Glass and matte surfaces"
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:182
+msgid "No reflections"
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:185
+msgid "Tiny workers"
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:187
+msgid "Floating shapes"
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:189
+msgid "Stacked blocks"
+msgstr ""
+
+#: client/src/features/settings/signatures/signatureCopy.ts:193
 msgid "Seamless background"
 msgstr ""
 
-#: client/src/features/settings/signatures/signatureCopy.ts:184
+#: client/src/features/settings/signatures/signatureCopy.ts:196
 msgid "Isometric view"
 msgstr ""
 

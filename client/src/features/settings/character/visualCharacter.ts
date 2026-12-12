@@ -51,8 +51,8 @@ async function sha256Hex(text: string): Promise<string> {
  * The `SignatureRef` of a signature, exactly as the cloud computes it
  * (`signatureRefFor` in functions/src/visualSignatures/character.ts): the
  * library id and version, or a hash of a custom signature's medium and four
- * text fields, trimmed and capped as a write stores them (its name is only a
- * label). Null for the free prompt.
+ * text fields, trimmed and capped as a write stores them, plus `"dark"` on a
+ * dark ground (its name is only a label). Null for the free prompt.
  */
 export async function signatureRefOf(
   signature: VisualSignatureChoice | null
@@ -61,10 +61,11 @@ export async function signatureRefOf(
   if (signature.kind === "curated")
     return { kind: "curated", id: signature.id, version: signature.version };
   const field = (value: string) => value.trim().slice(0, SIGNATURE_FIELD_MAX);
-  const { medium, technique, motifs, composition, avoid } = signature;
-  const hash = await sha256Hex(
-    JSON.stringify([medium, field(technique), field(motifs), field(composition), field(avoid)])
-  );
+  const { medium, technique, motifs, composition, avoid, ground } = signature;
+  const hashed = [medium, field(technique), field(motifs), field(composition), field(avoid)];
+  // Only a dark ground joins the hash, so every sheet drawn before
+  // 2026-12-12 keeps its ref (spec §15.3).
+  const hash = await sha256Hex(JSON.stringify(ground === "dark" ? [...hashed, "dark"] : hashed));
   return { kind: "custom", hash };
 }
 

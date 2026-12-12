@@ -21,6 +21,7 @@ import {
   parseDraftedStyle,
   removePhrase,
   sameSelection,
+  sameSignature,
   selectionForCard,
   selectionFromChoice,
   signatureForSelection,
@@ -81,18 +82,37 @@ describe("selections", () => {
     expect(signatureForSelection({ kind: "custom" }, draft)).toEqual({
       ...custom,
       name: "Sketchbook",
+      ground: "light",
     });
     expect(signatureForSelection({ kind: "free" }, draft)).toBeNull();
     // "Your own" with no draft behind it has nothing to save.
     expect(signatureForSelection({ kind: "custom" }, null)).toBeNull();
   });
+
+  it("always sends the ground of a custom signature (spec §15.3)", () => {
+    const dark = { ...customDraftFromChoice(custom)!, ground: "dark" as const };
+    expect(signatureForSelection({ kind: "custom" }, dark)).toMatchObject({ ground: "dark" });
+  });
+
+  it("reads a stored signature without a ground as light, and tells light from dark", () => {
+    expect(sameSignature({ ...custom, ground: "light" }, custom)).toBe(true);
+    expect(sameSignature(custom, { ...custom, ground: "light" })).toBe(true);
+    expect(sameSignature({ ...custom, ground: "dark" }, custom)).toBe(false);
+    expect(sameSignature({ ...custom, ground: "dark" }, { ...custom, ground: "light" })).toBe(false);
+    expect(sameSignature({ ...custom, ground: "dark" }, { ...custom, ground: "dark" })).toBe(true);
+    // An untouched builder saves the stored signature unchanged.
+    expect(sameSignature(signatureForSelection({ kind: "custom" }, customDraftFromChoice(custom)), custom)).toBe(
+      true
+    );
+  });
 });
 
 describe("custom drafts", () => {
-  it("a new draft carries the site's name, photography and empty fields", () => {
+  it("a new draft carries the site's name, photography on a light ground and empty fields", () => {
     expect(newCustomDraft("Northfield Garden")).toEqual({
       name: "Northfield Garden",
       medium: "photography",
+      ground: "light",
       fields: { technique: "", motifs: "", composition: "", avoid: "" },
       drafted: {},
     });
@@ -102,6 +122,7 @@ describe("custom drafts", () => {
     expect(customDraftFromChoice(custom)).toEqual({
       name: custom.name,
       medium: "illustration",
+      ground: "light",
       fields: {
         technique: custom.technique,
         motifs: custom.motifs,
@@ -111,6 +132,12 @@ describe("custom drafts", () => {
       drafted: {},
     });
     expect(customDraftFromChoice({ kind: "curated", id: "paper-cut", version: 1 })).toBeNull();
+  });
+
+  it("reads a stored ground; a signature saved without one is light (spec §15.3)", () => {
+    expect(customDraftFromChoice({ ...custom, ground: "dark" })!.ground).toBe("dark");
+    expect(customDraftFromChoice({ ...custom, ground: "light" })!.ground).toBe("light");
+    expect(customDraftFromChoice(custom)!.ground).toBe("light");
   });
 
   it("lists what a save still needs, name first", () => {

@@ -405,7 +405,57 @@ describe("Visuals page — Your own", () => {
       motifs: "Plants and leaves",
       composition: "One hero object, centred",
       avoid: "Text and lettering",
+      ground: "light",
     });
+  });
+
+  it("choosing Dark under Background marks the form unsaved, and Save sends it (spec §15.4)", async () => {
+    renderPage();
+    await openBuilder();
+    for (const [label, value] of [
+      ["Technique", "Black ink linework"],
+      ["Motifs", "Plants and leaves"],
+      ["Composition", "One hero object, centred"],
+      ["Avoid", "Text and lettering"],
+    ]) {
+      fireEvent.change(screen.getByRole("textbox", { name: label }), { target: { value } });
+    }
+    fireEvent.click(
+      within(screen.getByRole("radiogroup", { name: "Background" })).getByRole("radio", { name: "Dark" })
+    );
+    expect(screen.getByText("Unsaved changes")).toBeInTheDocument();
+    fireEvent.click(save());
+    await waitFor(() => expect(mocks.update).toHaveBeenCalled());
+    expect(lastUpdateContent().signature).toMatchObject({ kind: "custom", ground: "dark" });
+  });
+
+  it("a saved dark signature opens on Dark; one saved before the choice opens on Light, unchanged", async () => {
+    const stored = {
+      kind: "custom",
+      name: "Sketchbook",
+      medium: "illustration",
+      technique: "t",
+      motifs: "m",
+      composition: "c",
+      avoid: "a",
+    };
+    const background = (value: "Light" | "Dark") =>
+      within(screen.getByRole("radiogroup", { name: "Background" })).getByRole("radio", { name: value });
+
+    bindPreset({ signature: { ...stored, ground: "dark" } });
+    const { unmount } = renderPage();
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await screen.findByRole("heading", { name: "Your own signature" });
+    expect(background("Dark")).toHaveAttribute("aria-checked", "true");
+    expect(screen.queryByText("Unsaved changes")).toBeNull();
+    unmount();
+
+    bindPreset({ signature: stored });
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await screen.findByRole("heading", { name: "Your own signature" });
+    expect(background("Light")).toHaveAttribute("aria-checked", "true");
+    expect(screen.queryByText("Unsaved changes")).toBeNull();
   });
 
   it("a saved custom signature loads as the Your own card, in use", () => {
@@ -530,6 +580,19 @@ describe("Visuals page — preview", () => {
       medium: "illustration",
       palette: [],
     });
+  });
+
+  it("renders the unsaved ground of a custom signature", async () => {
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: /^Your own/ }));
+    await screen.findByRole("heading", { name: "Your own signature" });
+    for (const label of ["Technique", "Motifs", "Composition", "Avoid"]) {
+      fireEvent.change(screen.getByRole("textbox", { name: label }), { target: { value: "x" } });
+    }
+    fireEvent.click(screen.getByRole("radio", { name: "Dark" }));
+    fireEvent.click(screen.getByRole("button", { name: /Preview with my colors/ }));
+    await waitFor(() => expect(previewCalls()).toHaveLength(1));
+    expect(previewCalls()[0][0].data.signature).toMatchObject({ kind: "custom", ground: "dark" });
   });
 
   it("an incomplete custom draft opens the builder with its errors instead of rendering", async () => {
