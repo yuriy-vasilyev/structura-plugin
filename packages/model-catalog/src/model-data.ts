@@ -64,12 +64,12 @@ export const MODELS: readonly CatalogModel[] = [
     // provider's default for a BYOK post that stores no model.
     tier: "mid",
     default: true,
-    batchInputUsdPerMTok: 2,
+    batchInputUsdPerMTok: 2.5,
     // Managed writer failover (live synthesis only), owner decision 2026-10-01.
     managedWriter: "failover",
     // 400 on temperature 0.7 (probed 2026-10-01).
     fixedTemperature: true,
-    pricing: { pricedAt: "2026-10-01", inputUsdPerMTok: 4, outputUsdPerMTok: 20, batchInputUsdPerMTok: 2, batchOutputUsdPerMTok: 10, longContext: { inputUsdPerMTok: 8, outputUsdPerMTok: 30, batchInputUsdPerMTok: 4, batchOutputUsdPerMTok: 15 }, note: "Promotional pricing at least through 2026-11-21." },
+    pricing: { pricedAt: "2026-12-15", inputUsdPerMTok: 5, outputUsdPerMTok: 30, batchInputUsdPerMTok: 2.5, batchOutputUsdPerMTok: 15, longContext: { inputUsdPerMTok: 10, outputUsdPerMTok: 45, batchInputUsdPerMTok: 5, batchOutputUsdPerMTok: 22.5 } },
     manifest: { family: "chat", endpoint: "v1/chat/completions" },
   },
   {
@@ -106,12 +106,14 @@ export const MODELS: readonly CatalogModel[] = [
     name: "GPT-5 Nano",
     provider: "openai",
     role: "text",
-    tier: "cheap",
+    // Shut down 2026-12-11: every OpenAI key test failed on it until
+    // 2026-12-16. Kept for the cost records.
+    unlisted: true,
     // 400 on any explicit temperature (2026-10-01).
     fixedTemperature: true,
     // Priced as gpt-5-nano (the page lists the undated id).
     pricing: { pricedAt: "2026-10-01", inputUsdPerMTok: 0.05, outputUsdPerMTok: 0.4, batchInputUsdPerMTok: 0.025, batchOutputUsdPerMTok: 0.2 },
-    deprecation: { retiresOn: "2026-12-11", note: "Dated snapshot deprecated; OpenAI names gpt-5.6-luna as the replacement." },
+    deprecation: { retiresOn: "2026-12-11", note: "Shut down by OpenAI; gpt-6-luna is the named replacement." },
     manifest: { family: "chat", endpoint: "v1/chat/completions" },
   },
   {
@@ -120,6 +122,7 @@ export const MODELS: readonly CatalogModel[] = [
     provider: "openai",
     role: "text",
     pricing: { pricedAt: "2026-10-01", inputUsdPerMTok: 2.5, outputUsdPerMTok: 10, batchInputUsdPerMTok: 1.25, batchOutputUsdPerMTok: 5 },
+    deprecation: { retiresOn: "2027-01-14", note: "OpenAI names gpt-6-luna as the replacement." },
     manifest: { family: "chat", endpoint: "v1/chat/completions" },
   },
   {
@@ -128,6 +131,7 @@ export const MODELS: readonly CatalogModel[] = [
     provider: "openai",
     role: "text",
     pricing: { pricedAt: "2026-10-01", inputUsdPerMTok: 0.15, outputUsdPerMTok: 0.6, batchInputUsdPerMTok: 0.075, batchOutputUsdPerMTok: 0.3 },
+    deprecation: { retiresOn: "2027-01-14", note: "OpenAI names gpt-6-luna as the replacement." },
     manifest: { family: "chat", endpoint: "v1/chat/completions" },
   },
   // Known, not offered (2026-10-01 refresh): `unlisted`, no tier, harness-only
@@ -149,7 +153,8 @@ export const MODELS: readonly CatalogModel[] = [
     name: "GPT-6 Luna",
     provider: "openai",
     role: "text",
-    unlisted: true,
+    // The utility model since 2026-12-16 (key tests), when gpt-5-nano was gone.
+    tier: "cheap",
     // 400 on temperature 0.7 (probed 2026-10-01).
     fixedTemperature: true,
     pricing: { pricedAt: "2026-10-01", inputUsdPerMTok: 0.1, outputUsdPerMTok: 0.5, batchInputUsdPerMTok: 0.05, batchOutputUsdPerMTok: 0.25, longContext: { inputUsdPerMTok: 0.2, outputUsdPerMTok: 0.75, batchInputUsdPerMTok: 0.1, batchOutputUsdPerMTok: 0.375 } },
@@ -282,6 +287,7 @@ export const MODELS: readonly CatalogModel[] = [
     name: "GPT-4o mini TTS",
     provider: "openai",
     role: "tts",
+    deprecation: { retiresOn: "2027-01-06", note: "OpenAI names gpt-realtime-2.1-mini as the replacement." },
     manifest: { family: "tts", endpoint: "v1/audio/speech" },
   },
 

@@ -322,6 +322,15 @@ logs, and settings unless you explicitly turn the toggle on first.
 
 == Changelog ==
 
+= 2.50.0 =
+* New: the free first article you write in the customer portal keeps the
+  links to its sources when you send it to WordPress. Before, the plugin
+  removed them on the Free plan.
+* Changed: buttons are smaller on computers. On phones they keep a
+  full-size tap target.
+* Fixed: empty panels, such as "No campaigns yet", have a white
+  background instead of the gray of the page behind them.
+
 = 2.49.0 =
 * New: your own signature has a Background choice, Light or Dark. Dark
   draws every image on the darkest color of your palette instead of the
@@ -646,6 +655,10 @@ repository:
 [github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md](https://github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md)
 
 == Upgrade Notice ==
+
+= 2.50.0 =
+The free first article keeps its source links in WordPress, and buttons
+are smaller on computers. Safe upgrade. No database migrations.
 
 = 2.49.0 =
 Your own signature can now draw on a dark background. Safe upgrade. No

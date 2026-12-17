@@ -38,7 +38,7 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
       <div
         ref={ref}
         className={cn(
-          "flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-neutral-200 px-6 py-12 text-center dark:border-neutral-800",
+          "flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-neutral-200 bg-white px-6 py-12 text-center dark:border-neutral-800 dark:bg-neutral-900",
           className
         )}
         {...props}

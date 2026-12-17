@@ -127,6 +127,7 @@ export const WizardLicenseGate = ({
             />
             <Button
               type="submit"
+              className="min-h-[42px]"
               disabled={processing || !licenseKey.trim()}
               loading={processing}
             >

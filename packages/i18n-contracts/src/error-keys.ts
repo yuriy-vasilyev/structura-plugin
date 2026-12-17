@@ -235,10 +235,15 @@ export const ERROR_KEYS = {
     // (`expectedUpdatedAt`) found a newer version stored, so it was refused
     // rather than overwriting someone else's edit.
     postChangedSinceRead: "sites.postChangedSinceRead",
-    // A WordPress site set up in the portal generates nothing until its plugin
-    // connects (specs/portal-site-onboarding.md §4.3). Run now and one-off
-    // generation name the missing step instead of a generic failure.
+    // A WordPress site set up in the portal runs no campaign until its plugin
+    // connects (specs/portal-site-onboarding.md §4.3). Run now and "Put it on
+    // my site" (specs/free-first-article.md §7) name the missing step instead
+    // of a generic failure.
     awaitsWordPressPlugin: "sites.awaitsWordPressPlugin",
+    // "Put it on my site" on a WordPress site whose recorded plugin predates
+    // the delivery poller (2.8.0), which would never pick the article up
+    // (specs/free-first-article.md §7).
+    pluginUpdateRequired: "sites.pluginUpdateRequired",
     // A managed site has used its monthly image quota (2026-11-12): the
     // portal's Regenerate and the visual signature preview are refused
     // before any provider call (functions/src/licenses/helpers.ts). Carries
@@ -316,6 +321,15 @@ export const ERROR_KEYS = {
     // so the callable never confirms a token exists.
     notFound: "apiTokens.notFound",
   },
+  firstArticle: {
+    // The free first article (specs/free-first-article.md §5): one key per
+    // refusal the portal words differently (§10.1). `notAvailable` covers a
+    // switched-off feature, another plan, a used grant and existing articles.
+    notAvailable: "firstArticle.notAvailable",
+    siteUsed: "firstArticle.siteUsed",
+    dayLimit: "firstArticle.dayLimit",
+    attemptsUsed: "firstArticle.attemptsUsed",
+  },
   common: {
     internal: "common.internal",
   },
@@ -340,6 +354,7 @@ export type ErrorKey =
   | (typeof ERROR_KEYS.attachments)[keyof typeof ERROR_KEYS.attachments]
   | (typeof ERROR_KEYS.visualCharacter)[keyof typeof ERROR_KEYS.visualCharacter]
   | (typeof ERROR_KEYS.apiTokens)[keyof typeof ERROR_KEYS.apiTokens]
+  | (typeof ERROR_KEYS.firstArticle)[keyof typeof ERROR_KEYS.firstArticle]
   | (typeof ERROR_KEYS.common)[keyof typeof ERROR_KEYS.common];
 
 /**
@@ -365,6 +380,8 @@ export interface ErrorParams {
   "sites.limitReached": { maxSites: number };
   "sites.alreadyConnected": { domain: string };
   "sites.slotCommitted": { maxSites: number };
+  /** `minVersion`: the first plugin release that picks articles up from the portal. */
+  "sites.pluginUpdateRequired": { minVersion: string };
   "campaigns.limitReached": { limit: number };
   "campaigns.cadenceLimit": { maxPerWeek: number };
   /**

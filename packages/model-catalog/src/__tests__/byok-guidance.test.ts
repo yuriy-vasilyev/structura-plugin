@@ -60,8 +60,9 @@ describe("frozen bindings (pinned at their pre-refresh ids)", () => {
 
   // OpenAI images moved on their own on 2026-11-25 (owner decision, §2.1;
   // catalog.test.ts "own-key OpenAI images").
+  // OpenAI's utility model moved on 2026-12-16, after gpt-5-nano was shut down.
   it("utility calls and Gemini images stay where they were", () => {
-    expect(resolveUtilityModelId("openai")).toBe("gpt-5-nano-2025-08-07");
+    expect(resolveUtilityModelId("openai")).toBe("gpt-6-luna");
     expect(resolveUtilityModelId("gemini")).toBe("gemini-3.1-flash-lite");
     expect(resolveUtilityModelId("anthropic")).toBe("claude-haiku-4-5-20251001");
     expect(resolveManagedModelId("cloud", "image", "gemini")).toBe("gemini-3.1-flash-image");

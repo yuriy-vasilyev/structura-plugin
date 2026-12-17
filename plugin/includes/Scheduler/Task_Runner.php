@@ -950,12 +950,14 @@ class Task_Runner
      *                                lookup — cloud is the source of
      *                                truth for the persona→author
      *                                mapping in v2.
+     * @param bool       $keep_external_links Keep links to other sites on a
+     *                                site without a paid plan.
      */
-    public function insert_wordpress_post(array $ai_data, $persona_id, array $campaign, string $campaign_run_id = '', ?int $persona_author_id = null): int
+    public function insert_wordpress_post(array $ai_data, $persona_id, array $campaign, string $campaign_run_id = '', ?int $persona_author_id = null, bool $keep_external_links = false): int
     {
         // 1. Serialize Blocks (Now passing the object we already have)
         $serializer = new Block_Serializer();
-        $content    = $serializer->serialize_post($ai_data, $campaign);
+        $content    = $serializer->serialize_post($ai_data, $campaign, $keep_external_links);
 
         $content = $this->finalize_blueprint($content, $campaign);
 
@@ -2277,7 +2279,10 @@ class Task_Runner
         $persona_author_id = isset($payload['persona_author_id']) && is_numeric($payload['persona_author_id'])
             ? (int) $payload['persona_author_id']
             : null;
-        $post_id = $this->insert_wordpress_post($ai_data, $persona_id, $campaign, $campaign_run_id, $persona_author_id);
+        // Optional on the wire: the cloud sends it for the free first article
+        // only (specs/free-first-article.md §7).
+        $keep_external_links = ($payload['keep_external_links'] ?? false) === true;
+        $post_id = $this->insert_wordpress_post($ai_data, $persona_id, $campaign, $campaign_run_id, $persona_author_id, $keep_external_links);
 
         $this->log("success", "Blueprint converted to post.", $campaign_id, Log_Steps::CONTENT_GENERATION, [
             'post_id' => $post_id,

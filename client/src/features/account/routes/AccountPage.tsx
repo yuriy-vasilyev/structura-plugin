@@ -433,6 +433,7 @@ export const Account = () => {
                     hiddenLabel
                   />
                   <Button
+                    className="min-h-[42px]"
                     onClick={async () => {
                       try {
                         await activate(licenseKeyInput);

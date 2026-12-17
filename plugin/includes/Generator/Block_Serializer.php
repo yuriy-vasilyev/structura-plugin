@@ -55,8 +55,11 @@ class Block_Serializer
 
     /**
      * Entry point: Converts raw AI block data into a single HTML string.
+     *
+     * @param bool $keep_external_links Keep links to other sites on a site
+     *                                  without a paid plan.
      */
-    public function serialize_post(array $ai_data, array $campaign = []): string
+    public function serialize_post(array $ai_data, array $campaign = [], bool $keep_external_links = false): string
     {
         if (empty($ai_data['blocks']) || ! is_array($ai_data['blocks'])) {
             return '';
@@ -105,7 +108,9 @@ class Block_Serializer
         // — paid posts get linkable authority, free posts stay plain
         // body content. Internal links (same hostname) are left alone
         // so the WP-side internal-link engine on Pro keeps working.
-        if ( ! License_Manager::is_pro()) {
+        // The one exception is the free first article, written with its
+        // sources linked (specs/free-first-article.md §7).
+        if ( ! $keep_external_links && ! License_Manager::is_pro()) {
             $html = $this->strip_external_links($html);
         }
 

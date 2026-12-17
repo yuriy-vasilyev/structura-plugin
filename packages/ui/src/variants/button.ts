@@ -104,7 +104,9 @@ export const buttonVariants = cva(
         // loosens both. `icon` keeps the default svg size and zeroes
         // the gap since the button is icon-only.
         sm: "px-3 py-1.5 text-xs rounded-lg gap-1.5 [&_svg]:size-3.5",
-        md: "px-5 py-2.5 text-sm rounded-xl",
+        // 38px tall, a pixel under a portal text field. In wp-admin a field is
+        // 42px: a button beside one takes `min-h-[42px]` there.
+        md: "px-4 py-2 text-sm rounded-xl",
         lg: "px-6 py-3 text-base rounded-2xl gap-2.5 [&_svg]:size-5",
         icon: "h-10 w-10 p-2 rounded-xl gap-0 [&_svg]:size-5",
       },
@@ -114,6 +116,12 @@ export const buttonVariants = cva(
       // `p-0` in the variant lost to the size's `px-* py-*`, which come
       // after it, so every link button carried the padding of a filled one.
       { variant: "link", class: "p-0" },
+      // Phones get the 44px touch target; a link is text and keeps its line.
+      {
+        variant: ["primary", "accent", "secondary", "danger", "dangerGhost", "transparent", "white"],
+        size: "md",
+        class: "max-sm:min-h-11",
+      },
     ],
     defaultVariants: {
       variant: "primary",

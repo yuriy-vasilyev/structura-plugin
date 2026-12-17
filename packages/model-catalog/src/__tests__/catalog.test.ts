@@ -25,6 +25,7 @@ import {
   type AIProvider,
   type CatalogModel,
 } from "../index";
+import * as frozenBindings from "../frozen";
 
 /**
  * The exact object every plugin install + the SPA + the web portal already
@@ -93,6 +94,9 @@ const EXPECTED_CATALOG = {
 };
 
 const PROVIDERS: AIProvider[] = ["openai", "gemini", "anthropic"];
+
+/** Returns the date a text model's rates were last read off the provider's page. */
+const pricedAtOf = (id: string) => (id === "gpt-5.6-sol" ? "2026-12-15" : "2026-10-01");
 
 describe("MODEL_CATALOG derivation (wire contract)", () => {
   it("derives the exact served shape from MODELS", () => {
@@ -233,7 +237,7 @@ describe("registry tiers (binding layer)", () => {
   it("resolves top/mid/cheap text ids per provider", () => {
     expect(getRegistryModelId("openai", "text", "top")).toBe("gpt-6-astra");
     expect(getRegistryModelId("openai", "text", "mid")).toBe("gpt-5.6-sol");
-    expect(getRegistryModelId("openai", "text", "cheap")).toBe("gpt-5-nano-2025-08-07");
+    expect(getRegistryModelId("openai", "text", "cheap")).toBe("gpt-6-luna");
 
     expect(getRegistryModelId("gemini", "text", "top")).toBe("gemini-3.1-pro-preview");
     expect(getRegistryModelId("gemini", "text", "mid")).toBe("gemini-3.8-flash");
@@ -285,7 +289,7 @@ describe("use-case bindings", () => {
 
   it("utility tasks bind to CHEAP text, falling back to mid where none exists", () => {
     // openai + anthropic have a distinct cheap model.
-    expect(resolveUtilityModelId("openai")).toBe("gpt-5-nano-2025-08-07");
+    expect(resolveUtilityModelId("openai")).toBe("gpt-6-luna");
     expect(resolveUtilityModelId("anthropic")).toBe("claude-haiku-4-5-20251001");
     // gemini now has a distinct cheap model (Flash-Lite, confirmed by the
     // slice-5 sync script) — heading-extraction / migration resolve here.
@@ -465,12 +469,12 @@ describe("unlisted models (known, not offered)", () => {
     ["anthropic", "claude-sonnet-5-5"],
     ["openai", "gpt-6-astra"],
     ["openai", "gpt-5.6-sol"],
+    ["openai", "gpt-6-luna"], // cheap since 2026-12-16
     ["gemini", "gemini-3.8-flash"],
   ];
   const STILL_UNLISTED_TEXT: Array<[AIProvider, string]> = [
     ["anthropic", "claude-fable-5-1"],
     ["openai", "gpt-6.1-sol"],
-    ["openai", "gpt-6-luna"],
     ["openai", "gpt-5.6-terra"],
     ["openai", "gpt-5.6-luna"],
     ["gemini", "gemini-3.5-flash-lite"],
@@ -557,7 +561,24 @@ describe("unlisted models (known, not offered)", () => {
     // The page states no threshold for OpenAI's long-context rate.
     expect(find("openai", "gpt-6.1-sol")!.pricing?.longContext?.aboveInputTokens).toBeUndefined();
     expect(find("gemini", "gemini-3.8-flash")!.pricing).toMatchObject({ inputUsdPerMTok: 0.75, outputUsdPerMTok: 3.75 });
-    for (const [p, id] of NEW_TEXT) expect(find(p, id)!.pricing?.pricedAt).toBe("2026-10-01");
+    for (const [p, id] of NEW_TEXT) expect(find(p, id)!.pricing?.pricedAt).toBe(pricedAtOf(id));
+  });
+
+  // The October rates were promotional; the pricing page listed these on 2026-12-15.
+  it("prices GPT-5.6 Sol at the rates after its promotion", () => {
+    expect(find("openai", "gpt-5.6-sol")!.pricing).toEqual({
+      pricedAt: "2026-12-15",
+      inputUsdPerMTok: 5,
+      outputUsdPerMTok: 30,
+      batchInputUsdPerMTok: 2.5,
+      batchOutputUsdPerMTok: 15,
+      longContext: {
+        inputUsdPerMTok: 10,
+        outputUsdPerMTok: 45,
+        batchInputUsdPerMTok: 5,
+        batchOutputUsdPerMTok: 22.5,
+      },
+    });
   });
 
   it("budgets the new Claude models at 64,000 output tokens and the rest at the default", () => {
@@ -653,7 +674,7 @@ describe("served catalog: the Standard model per provider and role (2026-11-25)"
   it("leaves the registry tiers and the internal bindings that read them alone", () => {
     expect(getRegistryModelId("anthropic", "text", "top")).toBe("claude-opus-5-5");
     expect(getRegistryModelId("gemini", "image", "top")).toBe("gemini-3-pro-image");
-    expect(resolveUtilityModelId("openai")).toBe("gpt-5-nano-2025-08-07");
+    expect(resolveUtilityModelId("openai")).toBe("gpt-6-luna");
     expect(resolveGroundingAuditModel("cloud")).toEqual({ provider: "anthropic", model: "claude-opus-5-5" });
     expect(MODEL_CATALOG.anthropic.defaults.fast).toBe("claude-haiku-4-5-20251001");
   });
@@ -663,7 +684,7 @@ describe("pricing shape", () => {
   const priced = MODELS.filter((m): m is CatalogModel & { pricing: NonNullable<CatalogModel["pricing"]> } => !!m.pricing);
 
   it("prices every text model with a pricedAt date, and only text models", () => {
-    for (const m of MODELS.filter((x) => x.role === "text")) expect(m.pricing?.pricedAt).toBe("2026-10-01");
+    for (const m of MODELS.filter((x) => x.role === "text")) expect(m.pricing?.pricedAt).toBe(pricedAtOf(m.id));
     for (const m of priced) expect(m.role).toBe("text");
   });
 
@@ -694,11 +715,24 @@ describe("deprecations", () => {
   it("records the providers' retirement dates", () => {
     const dep = (id: string) => MODELS.find((m) => m.id === id)?.deprecation;
     expect(dep("gpt-5-nano-2025-08-07")?.retiresOn).toBe("2026-12-11");
+    expect(dep("gpt-4o-mini-tts")?.retiresOn).toBe("2027-01-06");
     expect(dep("gpt-image-1-mini")?.retiresOn).toBe("2026-12-01");
     expect(dep("gpt-image-2")?.retiresOn).toBe("2027-02-10");
     expect(dep("claude-haiku-4-5-20251001")?.retiresOn).toBeUndefined();
     expect(dep("claude-haiku-4-5-20251001")?.note).toContain("2026-10-15");
     expect(dep("gemini-2.5-pro")?.note).toContain("already used 2.5");
+  });
+
+  // Reads today's date on purpose. gpt-5-nano's date was recorded here in
+  // October and nothing acted on it: from 2026-12-11 to 2026-12-16 no
+  // customer could connect an OpenAI key.
+  it("runs nothing on a model its provider switches off within two weeks", () => {
+    const limit = new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10);
+    const frozen = Object.values(frozenBindings).map((table) => JSON.stringify(table)).join("\n");
+    const inUse = MODELS.filter((m) => m.tier || m.default || m.managedWriter || m.managedImage || m.role === "tts" || frozen.includes(`"${m.id}"`));
+
+    expect(inUse.length).toBeGreaterThan(10);
+    expect(inUse.filter((m) => m.deprecation?.retiresOn && m.deprecation.retiresOn <= limit).map((m) => m.id)).toEqual([]);
   });
 });
 

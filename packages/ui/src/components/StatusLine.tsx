@@ -56,16 +56,19 @@ export const StatusLine = forwardRef<HTMLParagraphElement, StatusLineProps>(
           className,
         )}
       >
-        <Icon
-          size={15}
-          aria-hidden="true"
-          className={cn(
-            "shrink-0",
-            tone === "busy" && cn(SPINNER_CLASS, "text-brand-600 dark:text-brand-400"),
-            tone === "done" && "text-emerald-700 dark:text-emerald-400",
-          )}
-        />
-        <span>{children}</span>
+        {/* Together, so a long text wraps beside its icon and never below it. */}
+        <span className="flex min-w-0 items-start gap-x-2.5">
+          <Icon
+            size={15}
+            aria-hidden="true"
+            className={cn(
+              "mt-[calc((1lh-15px)/2)] shrink-0",
+              tone === "busy" && cn(SPINNER_CLASS, "text-brand-600 dark:text-brand-400"),
+              tone === "done" && "text-emerald-700 dark:text-emerald-400",
+            )}
+          />
+          <span className="min-w-0">{children}</span>
+        </span>
         {action ? (
           <button
             ref={action.buttonRef}

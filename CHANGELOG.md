@@ -1,5 +1,70 @@
 # Changelog
 
+## [2.50.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.49.0...v2.50.0) (2026-12-17)
+
+
+### Features
+
+* **functions:** hand portal articles to WordPress as drafts ([d9e2198](https://github.com/yuriy-vasilyev/structura-core/commit/d9e2198d1516c2cf00a9b044bcde38f41af130e4))
+* **functions:** keep first-article drafts in step with the site's address ([7255aac](https://github.com/yuriy-vasilyev/structura-core/commit/7255aacfc5f38850c229a0ceca9a706b8faf17ab))
+* **functions:** lead the welcome and reminder emails with the free first article ([5ff1581](https://github.com/yuriy-vasilyev/structura-core/commit/5ff15813cb4c0025f5388cb9776bcff74165c191))
+* **functions:** link the pages a free first article quotes ([ee04380](https://github.com/yuriy-vasilyev/structura-core/commit/ee043802ef3bc9560b5d11f94e15a79fcebed1b7))
+* **functions:** open the free first article to chosen accounts first ([f84ba86](https://github.com/yuriy-vasilyev/structura-core/commit/f84ba86511a77b3bd56cebaf23a525e45079205a))
+* **functions:** say why a key test failed and test a saved key ([5722387](https://github.com/yuriy-vasilyev/structura-core/commit/5722387d5b95a0fdaa94dac625bb9c786edfe5af))
+* **functions:** write a Free account's first article on our AI ([a73fa2b](https://github.com/yuriy-vasilyev/structura-core/commit/a73fa2b198623f955c5cb410b28c963a61891d47))
+* **plugin:** keep source links in the free first article ([b6bb713](https://github.com/yuriy-vasilyev/structura-core/commit/b6bb713c5d6f2b19b128e99e22c0ba83793fd27d))
+* **web:** add "MCP" to the Assistant access label ([f26a17c](https://github.com/yuriy-vasilyev/structura-core/commit/f26a17ce839264f74fd407b0ac494ebd242c70cf))
+* **web:** add the first-steps switch to the growth notifications card ([7f19dff](https://github.com/yuriy-vasilyev/structura-core/commit/7f19dff0815c42592fc29e98569515af98c02d6e))
+* **web:** ask before leaving a post editor with unsaved changes ([56a6886](https://github.com/yuriy-vasilyev/structura-core/commit/56a6886a2e03c130eb2f7b8743aa67a35bfc256a))
+* **web:** connect an AI key after the first article ([fc0e3fd](https://github.com/yuriy-vasilyev/structura-core/commit/fc0e3fd9056d51d0fd626d87b2ce218186fa236e))
+* **web:** draw a picture in the article preview while its image is made ([c59cb95](https://github.com/yuriy-vasilyev/structura-core/commit/c59cb95d669d3e23ec1fd726ab180ff560defd45))
+* **web:** say on the dashboard card that the first article is free ([2d646cb](https://github.com/yuriy-vasilyev/structura-core/commit/2d646cb7f68d0573d7424ab7eb217230245b1832))
+* **web:** show the article and every step on the run page ([a7644de](https://github.com/yuriy-vasilyev/structura-core/commit/a7644de77637b84fde2608c2a6a46fae31590839))
+* **web:** show what went into the free first article ([a393a97](https://github.com/yuriy-vasilyev/structura-core/commit/a393a97de10db3633317ed8e5125d2cd527d151e))
+* **web:** write and publish a Free account's first article from the portal ([76aed24](https://github.com/yuriy-vasilyev/structura-core/commit/76aed24d863e864d05662edb701efcc4f2ab6b2d))
+* **www:** add the Launch Streak badge to the footer ([7f5c5cf](https://github.com/yuriy-vasilyev/structura-core/commit/7f5c5cfe0c3807d20298a8c9cd18e420a6d2c520))
+* **www:** add the product demo video to the English homepage ([5f97a25](https://github.com/yuriy-vasilyev/structura-core/commit/5f97a251ed1e9529d830e0034ba1edca12eeb108))
+* **www:** add the Startup Fame badge to the footer ([905481a](https://github.com/yuriy-vasilyev/structura-core/commit/905481a5e513b1b92e619f172ca94ea70dd7e9eb))
+* **www:** add the StartupBase launch badge to the footer ([ba20349](https://github.com/yuriy-vasilyev/structura-core/commit/ba20349bed1ea37f48a14d78fda2979a9846a45c))
+
+
+### Bug Fixes
+
+* **functions:** give a regenerated image the alt text of its new scene ([f9a6f2c](https://github.com/yuriy-vasilyev/structura-core/commit/f9a6f2ca796d5c837a322fb0649f72e16cfef96e))
+* **functions:** keep the license key out of the activation log ([0a93439](https://github.com/yuriy-vasilyev/structura-core/commit/0a9343948078ef53a66ed8d225d7f72fe58a693d))
+* **functions:** keep the picked title, target a search phrase and cite sources in first articles ([1d09336](https://github.com/yuriy-vasilyev/structura-core/commit/1d09336027aafbdc99ff904971b17923b0b8ebbb))
+* **functions:** pick a search phrase for one-off posts instead of using the whole headline ([9f84719](https://github.com/yuriy-vasilyev/structura-core/commit/9f847193fa452f4dfef462d2fc293fd51a25892d))
+* **functions:** show the logo in Gmail and write the onboarding emails for any site ([7dcd42f](https://github.com/yuriy-vasilyev/structura-core/commit/7dcd42fe48a1018a7d7f995295cf6d6c41268ccf))
+* **functions:** take a post image's subject from the post title ([4ef9005](https://github.com/yuriy-vasilyev/structura-core/commit/4ef9005ccc5f01cde4ba6d2df170ecdcc104dc5e))
+* **functions:** use OpenAI's current price for GPT-5.6 Sol in cost estimates ([029d6d7](https://github.com/yuriy-vasilyev/structura-core/commit/029d6d7626f0b00e64b6bdb869ee7f11ebd6809d))
+* **functions:** write plain English as American English ([a79896c](https://github.com/yuriy-vasilyev/structura-core/commit/a79896c48303dc3e3a8d6cd336c966b1a2cb6c75))
+* **model-catalog:** test OpenAI keys on a model that still exists ([b7a7ab3](https://github.com/yuriy-vasilyev/structura-core/commit/b7a7ab3604b343b809c82c060d6141b74d9223fa))
+* **plugin:** keep buttons as tall as the field beside them ([6f081e6](https://github.com/yuriy-vasilyev/structura-core/commit/6f081e6d433746ff9fe450555a4a53f6b9afbcc2))
+* **ui:** give the empty state a background of its own ([6fa902f](https://github.com/yuriy-vasilyev/structura-core/commit/6fa902fd6e262ee8ab0e77ada9936c30f502cfa5))
+* **ui:** keep a status line's icon beside text that wraps ([ee31806](https://github.com/yuriy-vasilyev/structura-core/commit/ee31806dba24f2d6b66f90e3e7ad82421b5af0e2))
+* **ui:** make the default button smaller on computers ([90a009f](https://github.com/yuriy-vasilyev/structura-core/commit/90a009f3e51083f4a4fb8904145899aa52c7596d))
+* **web:** ask for the free article again when its function was asleep ([928dc4c](https://github.com/yuriy-vasilyev/structura-core/commit/928dc4caa21d6fef660e42c1104431d2c1403d7b))
+* **web:** hold the dashboard until the first article card is decided ([1f74989](https://github.com/yuriy-vasilyev/structura-core/commit/1f74989bb94f34bc3b31c1aa4c5a2a81abcc36bc))
+* **web:** move a restored campaign draft to the connected AI provider ([8f95d63](https://github.com/yuriy-vasilyev/structura-core/commit/8f95d637da36976f39273b094cc0215ef0cddae4))
+* **web:** say on screen that the license key was copied ([3695d11](https://github.com/yuriy-vasilyev/structura-core/commit/3695d114abb97aa6f37b3b3e2580633bc7320e8f))
+* **web:** send the picked idea's title and search phrase with the first article ([2ac7f52](https://github.com/yuriy-vasilyev/structura-core/commit/2ac7f5223143a0aecf669579855e251d649c60ec))
+* **web:** show the saved message once in the post editor ([10619d4](https://github.com/yuriy-vasilyev/structura-core/commit/10619d4dabd2c56492832de6b5777e5fc9d02b26))
+* **web:** show the sign-in form when a sign-in link no longer works ([62d75ae](https://github.com/yuriy-vasilyev/structura-core/commit/62d75ae5145ad0afa51e9e787748e42c1c89544f))
+* **web:** start the next account on the dashboard after a sign-out ([82149a4](https://github.com/yuriy-vasilyev/structura-core/commit/82149a4f3cc554810f5f3c1f9c18d8b57576b29e))
+* **www:** correct the homepage time for 100 posts ([07097ff](https://github.com/yuriy-vasilyev/structura-core/commit/07097ffdf21b4813919a8ec2a3d2d698fcbae6ec))
+* **www:** drop the 30-second claim under the about page's closing heading ([0cc326d](https://github.com/yuriy-vasilyev/structura-core/commit/0cc326d2de9265135f519b8dd7524e246d2a535a))
+* **www:** line up the text of the three homepage steps ([7968384](https://github.com/yuriy-vasilyev/structura-core/commit/796838426265ca95fd2d758d1160c37346e98db1))
+* **www:** line up the text of the three steps on the channels page ([d17ad39](https://github.com/yuriy-vasilyev/structura-core/commit/d17ad39c242fd4c9d60921826d55ea90308aa3fa))
+* **www:** say a post takes minutes, not 30 seconds, on the homepage ([d7a3edb](https://github.com/yuriy-vasilyev/structura-core/commit/d7a3edbb6d7298a7421d8ec47b183232268d654f))
+* **www:** say minutes instead of 30 seconds on the agency, site owner and about pages ([aacfe6c](https://github.com/yuriy-vasilyev/structura-core/commit/aacfe6ce6ddcaa5849253fdfc9d20c957b81af86))
+* **www:** send the partner application inbox notification in the branded card ([de71b99](https://github.com/yuriy-vasilyev/structura-core/commit/de71b994cd6e082ed50237f1034027961f17d32d))
+* **www:** send the support and sales inbox notifications in the branded card ([9057f04](https://github.com/yuriy-vasilyev/structura-core/commit/9057f040dfefbc8ded0712b67846a4aafeb493d4))
+
+
+### Performance Improvements
+
+* **functions:** load only the running function's module at start ([c5ec278](https://github.com/yuriy-vasilyev/structura-core/commit/c5ec2789f444a6afe1ec378cd093af19fe855d41))
+
 ## [2.49.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.48.0...v2.49.0) (2026-12-12)
 
 

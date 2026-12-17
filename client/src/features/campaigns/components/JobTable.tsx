@@ -71,7 +71,7 @@ const JobTable = ({ status, title, icon }: JobTableProps) => {
                 leftAdornment={<Search className="size-3.5 text-neutral-400" />}
               />
             </div>
-            <Button variant="secondary" onClick={() => refetch()} disabled={isSyncing}>
+            <Button variant="secondary" className="min-h-[42px]" onClick={() => refetch()} disabled={isSyncing}>
               <RefreshCw size={16} className={isSyncing ? "animate-spin" : ""} />
             </Button>
           </div>

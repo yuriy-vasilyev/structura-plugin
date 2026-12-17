@@ -1,0 +1,136 @@
+{
+  "ai_output": {
+    "title": "How to keep a sourdough starter alive on holiday",
+    "excerpt": "Feed, chill and wake it: a starter survives two weeks alone.",
+    "meta_slug": "keep-sourdough-starter-alive-holiday",
+    "blocks": [
+      {
+        "type": "core/paragraph",
+        "content": "Edited in the portal: a **starter** needs feeding twice a week, even on holiday."
+      },
+      {
+        "type": "core/heading",
+        "content": "What you need",
+        "attrs": {
+          "level": 2
+        }
+      },
+      {
+        "type": "core/list",
+        "content": "- A jar with a loose lid\n- 2024 harvest flour, unbleached\n- A kitchen scale",
+        "attrs": {
+          "ordered": false
+        }
+      },
+      {
+        "type": "core/image",
+        "content": "<!-- structura:image -->"
+      },
+      {
+        "type": "core/paragraph",
+        "content": "Feed it with equal weights of flour and water, and keep it somewhere cool while you are away from home."
+      },
+      {
+        "type": "core/image",
+        "content": "<!-- wp:image {\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"https://storage.googleapis.com/structura-headless-media/headless-media/ws-1/act-1/editor-upload.webp\" alt=\"The &quot;after&quot; jar &lt;fresh&gt;\"/><figcaption class=\"wp-element-caption\">Fed with <strong>rye</strong> &amp; water</figcaption></figure>\n<!-- /wp:image -->\n"
+      }
+    ],
+    "categories": [
+      "Baking"
+    ],
+    "tags": [
+      "sourdough",
+      "starter"
+    ],
+    "keyphrase": "sourdough starter holiday",
+    "meta_title": "Keep a sourdough starter alive on holiday",
+    "meta_description": "How to leave a starter for two weeks and wake it again.",
+    "action_steps": {
+      "section_title": "Before you leave",
+      "steps": [
+        {
+          "name": "Feed it",
+          "text": "Give it equal weights of flour and water."
+        },
+        {
+          "name": "Chill it",
+          "text": "Put the jar in the fridge with a loose lid."
+        }
+      ]
+    },
+    "faq": {
+      "section_title": "Questions people ask",
+      "items": [
+        {
+          "question": "How long can a starter go unfed?",
+          "answer": "About two weeks in the fridge, longer if you feed it first."
+        },
+        {
+          "question": "Does rye help?",
+          "answer": "Yes, it wakes a sleepy starter faster."
+        }
+      ]
+    },
+    "references": {
+      "heading": "References",
+      "items": [
+        "Baker, A. (2021). Wild yeast. <em>Food Science</em>. <a href=\"https://doi.org/10.1/x\">https://doi.org/10.1/x</a>"
+      ]
+    }
+  },
+  "campaign_id": "ephemeral-5b0c",
+  "campaign": {
+    "id": "ephemeral-5b0c",
+    "identity": {
+      "name": "How to keep a sourdough starter alive on holiday"
+    },
+    "intelligence": {
+      "language": "en",
+      "replaceLongDashes": false,
+      "disableEmojis": false,
+      "personaId": "persona-ada"
+    },
+    "structure": {
+      "postStatus": "draft",
+      "disclosure": {
+        "enabled": false,
+        "text": ""
+      }
+    },
+    "taxonomy": {
+      "categories": {
+        "mode": "auto",
+        "list": []
+      },
+      "tags": {
+        "mode": "auto",
+        "list": []
+      }
+    }
+  },
+  "persona_id": "persona-ada",
+  "persona_author_id": 7,
+  "generation_meta": {
+    "model": "gemini-3-pro",
+    "provider": "gemini",
+    "generated_at": "2026-12-15T09:30:00.000Z",
+    "campaign_run_id": "run-handover-1"
+  },
+  "images": {
+    "featured": {
+      "url": "https://storage.googleapis.com/structura-headless-media/headless-media/ws-1/act-1/featured.webp",
+      "alt": "A jar of sourdough starter on a shelf",
+      "fileName": "keep-sourdough-starter-alive-holiday",
+      "topic": "starter jar",
+      "storagePath": "headless-media/ws-1/act-1/featured.webp"
+    },
+    "body": {
+      "url": "https://storage.googleapis.com/structura-headless-media/headless-media/ws-1/act-1/body.webp",
+      "alt": "Bubbles in a fed starter",
+      "fileName": "keep-sourdough-starter-alive-holiday-body",
+      "caption": "Day three",
+      "storagePath": "headless-media/ws-1/act-1/body.webp"
+    }
+  },
+  "keep_external_links": true
+}
