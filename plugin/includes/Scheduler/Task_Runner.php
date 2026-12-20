@@ -1613,6 +1613,8 @@ class Task_Runner
      * @param array      $campaign    Campaign cluster — passed through
      *                                for log correlation only.
      * @param int|string $campaign_id Campaign id for log lines.
+     * @param array      $failures    Filled with one `{slot, reason}` entry
+     *                                per slot that could not be saved.
      * @return array<string, bool>    Keys: 'featured', 'body'. `true` =
      *                                slot was attempted AND succeeded.
      *                                `false` (or missing) = slot was not
@@ -1622,7 +1624,8 @@ class Task_Runner
         int $post_id,
         array $images,
         array $campaign,
-        $campaign_id
+        $campaign_id,
+        array &$failures = []
     ): array {
         $handled = [];
 
@@ -1749,6 +1752,11 @@ class Task_Runner
                 update_option('structura_stat_generated_images', $total + 1);
             } catch (\Exception $e) {
                 $handled[$slot] = false;
+                // The reason has to leave the site: `Log_Service::add` stores
+                // nothing, and until 2026-12-20 a slot that failed here was
+                // reported to nobody, so the run read "succeeded" over a post
+                // without its images.
+                $failures[] = ['slot' => $slot, 'reason' => $e->getMessage()];
                 $this->log(
                     'warning',
                     sprintf('Inline image sideload failed for slot=%s: %s', $slot, $e->getMessage()),
@@ -2327,19 +2335,21 @@ class Task_Runner
         $image_failures = [];
         if ($has_inline_images) {
             // An image failure must NEVER take down the post — it's already
-            // inserted above. `sideload_image_bundle` throws on a bad/expired
-            // signed URL, an unwritable uploads dir, or a host blocking the
-            // outbound fetch (the SiteGround upload-permission case: image-gen
-            // ON silently lost the whole post while OFF published fine). Catch
-            // it here so the post survives image-less and the failure is
-            // logged, instead of bubbling up → 500 → cloud retry → orphaned
-            // /duplicated post.
+            // inserted above. `sideload_image_bundle` catches a slot's own
+            // failure (a bad/expired signed URL, an unwritable uploads dir, a
+            // host blocking the outbound fetch) and lists it in
+            // `$image_failures`. Anything it lets through is caught here so
+            // the post survives image-less, instead of bubbling up → 500 →
+            // cloud retry → orphaned/duplicated post (the SiteGround
+            // upload-permission case: image-gen ON silently lost the whole
+            // post while OFF published fine).
             try {
                 $this->sideload_image_bundle(
                     $post_id,
                     $payload['images'],
                     $campaign,
-                    $campaign_id
+                    $campaign_id,
+                    $image_failures
                 );
             } catch (\Exception $img_e) {
                 $this->log(
@@ -2349,10 +2359,15 @@ class Task_Runner
                     Log_Steps::VISUALS,
                     ['post_id' => $post_id]
                 );
-                // The whole bundle threw, so every delivered slot is treated as
-                // failed. Same {slot, reason} shape the cloud-side gen path
-                // produces; the cloud folds these into outputs.imageFailures.
+                // The whole bundle threw, so every delivered slot not listed
+                // yet is treated as failed. Same {slot, reason} shape the
+                // cloud-side gen path produces; the cloud folds these into
+                // outputs.imageFailures.
+                $listed = array_column($image_failures, 'slot');
                 foreach (['featured', 'body'] as $slot) {
+                    if (in_array($slot, $listed, true)) {
+                        continue;
+                    }
                     if (isset($payload['images'][$slot]) && is_array($payload['images'][$slot])) {
                         $image_failures[] = [
                             'slot'   => $slot,

@@ -322,6 +322,11 @@ logs, and settings unless you explicitly turn the toggle on first.
 
 == Changelog ==
 
+= 2.51.0 =
+* Fixed: when your site cannot save a generated image, the run shows a
+  warning with the reason. Before, the article arrived without the image
+  and the run still read as successful.
+
 = 2.50.0 =
 * New: the free first article you write in the customer portal keeps the
   links to its sources when you send it to WordPress. Before, the plugin
@@ -655,6 +660,10 @@ repository:
 [github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md](https://github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md)
 
 == Upgrade Notice ==
+
+= 2.51.0 =
+A run now warns you, with the reason, when your site cannot save a
+generated image. Safe upgrade. No database migrations.
 
 = 2.50.0 =
 The free first article keeps its source links in WordPress, and buttons

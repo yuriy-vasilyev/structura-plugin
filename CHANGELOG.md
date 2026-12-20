@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.51.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.50.0...v2.51.0) (2026-12-20)
+
+
+### Features
+
+* **www:** add the What's New Today badge to the footer ([b1a29a7](https://github.com/yuriy-vasilyev/structura-core/commit/b1a29a77d583a6c34d9efacf067d43123da04e4b))
+
+
+### Bug Fixes
+
+* **functions:** address German email readers as "du" ([3ddd6fa](https://github.com/yuriy-vasilyev/structura-core/commit/3ddd6fa573dabef1b211d3f9eb302a8ab1be288f))
+* **functions:** ask a question keyphrase at most twice per post ([d9f95e9](https://github.com/yuriy-vasilyev/structura-core/commit/d9f95e9eae24838ef761456a9ea87f7606f49cb1))
+* **functions:** let the plugin take over a portal site that has no platform ([195d85f](https://github.com/yuriy-vasilyev/structura-core/commit/195d85f0eb88c860f2fa252ba95f3b5e4d03fd48))
+* **functions:** let the plugin take over a portal site that never delivered ([d3e61d3](https://github.com/yuriy-vasilyev/structura-core/commit/d3e61d37fb20dafcb737161919318b38e6064324))
+* **plugin:** report an image the site could not save, with the reason ([252301c](https://github.com/yuriy-vasilyev/structura-core/commit/252301c3fd62f19747cd11ab630c837eec44692f))
+* **web:** forbid showing the portal inside a frame ([9538dd7](https://github.com/yuriy-vasilyev/structura-core/commit/9538dd745e1401f942ad956180e01191882ffb95))
+* **web:** German copy, dates and phone layout of the portal ([4d370f9](https://github.com/yuriy-vasilyev/structura-core/commit/4d370f97f199cd30d2226c79b02e8d131e35bc84))
+* **web:** load the saved AI keys while the first article is read ([a4ac016](https://github.com/yuriy-vasilyev/structura-core/commit/a4ac016d9b869c8c4f1b14cf1106df344730269a))
+* **web:** name a site by its platform in Workspace settings ([d7b5fcf](https://github.com/yuriy-vasilyev/structura-core/commit/d7b5fcf059a236410a5347d417f9aeb87cb30b2d))
+* **web:** save the portal language so emails follow it ([d799958](https://github.com/yuriy-vasilyev/structura-core/commit/d799958c5d0317f4ba34cab828bebc7736489571))
+* **web:** say a post is published only when the site reported it ([d5ed258](https://github.com/yuriy-vasilyev/structura-core/commit/d5ed258ea47c003843443222790d449658ac8fce))
+* **web:** say a site waits for its plugin in Workspace settings ([f960189](https://github.com/yuriy-vasilyev/structura-core/commit/f960189aaca54c0db85d78e5f802b3d46ccb1c05))
+* **www:** lead the site-owner page with the free first article ([c6dc717](https://github.com/yuriy-vasilyev/structura-core/commit/c6dc7173e45fd1c024f31cab1a81da682b6a71f8))
+
 ## [2.50.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.49.0...v2.50.0) (2026-12-17)
 
 

@@ -58,9 +58,11 @@ export interface User {
     xerxBanner?: Record<string, "dismissed" | "sent">;
   };
   /**
-   * Account-level preferences. Only the email fields are typed here;
-   * `locale` also lives in this map server-side (read by
-   * `functions/src/i18n/resolve-locale.ts`).
+   * Account-level preferences.
+   *
+   * `locale` — the language the customer portal was last shown in, which is
+   * the language of the account's emails. Written client-side by
+   * `useSaveLanguage`, read by `functions/src/i18n/resolve-locale.ts`.
    *
    * `productUpdatesOptIn` — the user agreed to occasional "what's new"
    * emails (specs/product-updates-opt-in.md). Opt-in: absent means false.
@@ -80,6 +82,7 @@ export interface User {
    * or off. Written with the flag.
    */
   preferences?: {
+    locale?: string;
     productUpdatesOptIn?: boolean;
     productUpdatesOptInAt?: Timestamp;
     onboardingEmailsOptOut?: boolean;

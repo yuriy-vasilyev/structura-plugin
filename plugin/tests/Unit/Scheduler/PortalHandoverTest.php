@@ -117,6 +117,38 @@ class PortalHandoverTest extends TestCase
         $this->assertSame('sourdough starter holiday', $wp->meta[self::POST_ID]['_yoast_wpseo_focuskw']);
     }
 
+    /**
+     * 2026-12-20: a customer's two articles arrived without their images
+     * while both runs read "succeeded". The site failed to save each image,
+     * the plugin kept the reason to itself and reported no failure.
+     *
+     * @test
+     */
+    public function an_image_the_site_could_not_save_is_reported_with_its_reason(): void
+    {
+        $payload = json_decode((string) file_get_contents(self::FIXTURE), true);
+        $wp      = $this->fake_wordpress();
+        // The site cannot download the featured image; the body image is fine.
+        $featured_url = $payload['images']['featured']['url'];
+        Functions\when('wp_remote_get')->alias(static function ($url) use ($featured_url) {
+            return ['response' => ['code' => $url === $featured_url ? 403 : 200]];
+        });
+        Functions\when('wp_remote_retrieve_response_code')->alias(static function ($response) {
+            return $response['response']['code'];
+        });
+
+        $result = (new Task_Runner())->apply_blueprint($payload);
+
+        $this->assertSame(
+            [['slot' => 'featured', 'reason' => 'signed URL returned HTTP 403']],
+            $result['image_failures']
+        );
+        // The article and the image that could be saved are kept.
+        $this->assertSame(self::POST_ID, $result['post_id']);
+        $this->assertSame([], $wp->thumbnails);
+        $this->assertStringContainsString('wp-image-501', $wp->content);
+    }
+
     /** @test */
     public function the_first_article_keeps_its_source_links_on_free(): void
     {
