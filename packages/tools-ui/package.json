@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "The free SEO tools' UI, shared by the marketing site and the customer portal: tool form, report frame, the SEO, DR and keyword reports, the pure result helpers and the run-state hook. Source-only; consumers transpile it. Spec: specs/blogseo-gap-analysis.md §4.9.4.",
+  "description": "The free SEO tools' UI, shared by the marketing site and the customer portal: tool form, report frame, the SEO, DR and keyword reports, the pure result helpers and the run-state hook, plus the website-address rule www's homepage field and the portal's Start share. Source-only; consumers transpile it. Spec: specs/blogseo-gap-analysis.md §4.9.4.",
   "exports": {
     "./types": {
       "types": "./src/lib/types.ts",
@@ -40,6 +40,10 @@
     "./validate": {
       "types": "./src/lib/validate.ts",
       "import": "./src/lib/validate.ts"
+    },
+    "./site-address": {
+      "types": "./src/lib/site-address.ts",
+      "import": "./src/lib/site-address.ts"
     },
     "./tool-ui": {
       "types": "./src/ToolUi.tsx",

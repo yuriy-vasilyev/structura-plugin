@@ -322,6 +322,11 @@ logs, and settings unless you explicitly turn the toggle on first.
 
 == Changelog ==
 
+= 2.52.0 =
+* Fixed: generated images were not saved on sites where another plugin
+  loads part of the WordPress media library early. The article arrived
+  without its featured image and its body image.
+
 = 2.51.1 =
 * Fixed: when another plugin's error stops an image from being saved,
   the article and its other image are kept, and the run shows a warning
@@ -668,6 +673,10 @@ repository:
 [github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md](https://github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md)
 
 == Upgrade Notice ==
+
+= 2.52.0 =
+Fixes generated images not being saved on some sites, depending on the
+other plugins installed. Safe upgrade. No database migrations.
 
 = 2.51.1 =
 A run now warns you when an error on your site stops a generated image

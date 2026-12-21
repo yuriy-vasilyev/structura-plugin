@@ -253,7 +253,7 @@ abstract class TestCase extends PHPUnitTestCase
 
         // ── Constants ────────────────────────────────────────────────────
         if ( ! defined('ABSPATH')) {
-            define('ABSPATH', '/tmp/wordpress/');
+            define('ABSPATH', dirname(__DIR__) . '/fixtures/wp-root/');
         }
         if ( ! defined('STRUCTURA_AS_GROUP')) {
             define('STRUCTURA_AS_GROUP', 'structura');

@@ -26,7 +26,9 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 // with status 0 and no summary, so a failing test read as a pass
 // (BlockSerializerTest, 2026-11-16). Same value TestCase uses.
 if ( ! defined('ABSPATH')) {
-    define('ABSPATH', '/tmp/wordpress/');
+    // A folder the tests own: code that loads a WordPress admin file by path
+    // finds its stand-in there (`fixtures/wp-root/wp-admin/includes/`).
+    define('ABSPATH', __DIR__ . '/fixtures/wp-root/');
 }
 
 // Lightweight stub for `\ActionScheduler_Store` — production code reads

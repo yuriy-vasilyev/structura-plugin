@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.52.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.51.1...v2.52.0) (2026-12-21)
+
+
+### Features
+
+* **web:** land a signup link's website on Start and submit it once ([8dbc7f5](https://github.com/yuriy-vasilyev/structura-core/commit/8dbc7f55fe90d78af815d13a8becd5f4d27b85ba))
+* **www:** add the homepage proof strip, logo strip and website band ([c321f4e](https://github.com/yuriy-vasilyev/structura-core/commit/c321f4ef4ef218684d021b7e3e598903ff49adea))
+* **www:** put a website field and the product window in the homepage hero ([65815a1](https://github.com/yuriy-vasilyev/structura-core/commit/65815a14cc6005be0b508c98209c6ac73a8582f8))
+* **www:** put the homepage on one frame and the marketing type scale ([14b0279](https://github.com/yuriy-vasilyev/structura-core/commit/14b02791443abcef2c8d02986d79168fbaa2291b))
+
+
+### Bug Fixes
+
+* **plugin:** load every WordPress media file before saving an image ([fc2ff28](https://github.com/yuriy-vasilyev/structura-core/commit/fc2ff28e7fb0f29e499eb9fb2cda67a08f482533))
+* **web:** stop the profile card showing "null null" for an account without a name ([d034afd](https://github.com/yuriy-vasilyev/structura-core/commit/d034afd04d619b6306f8aa681e2412c97cee2f25))
+* **www:** keep the cookie banner off the hero's button on phones ([c7d2a9e](https://github.com/yuriy-vasilyev/structura-core/commit/c7d2a9e0efc7f2567bc4d1d1685c028b98028a80))
+* **www:** take AppSumo off the homepage proof strip ([019b426](https://github.com/yuriy-vasilyev/structura-core/commit/019b426a6ab89973e868e1a1ebf5c6456e2a3166))
+
 ## [2.51.1](https://github.com/yuriy-vasilyev/structura-core/compare/v2.51.0...v2.51.1) (2026-12-21)
 
 

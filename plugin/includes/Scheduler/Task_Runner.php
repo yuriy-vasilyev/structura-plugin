@@ -633,12 +633,14 @@ class Task_Runner
             throw new \Exception("Binary extraction failed: Data too small.");
         }
 
-        // 2. Dependencies
-        if ( ! function_exists('media_handle_sideload')) {
-            require_once(ABSPATH . 'wp-admin/includes/media.php');
-            require_once(ABSPATH . 'wp-admin/includes/file.php');
-            require_once(ABSPATH . 'wp-admin/includes/image.php');
-        }
+        // 2. Dependencies. Each file on its own, never behind one
+        // `function_exists('media_handle_sideload')` check: a site where
+        // another plugin had loaded `media.php` alone skipped all three and
+        // lost every image to "Call to undefined function
+        // wp_handle_sideload()" (2026-12-21).
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/media.php';
+        require_once ABSPATH . 'wp-admin/includes/image.php';
 
         // 3. Reliable Temp File with correct extension
         $upload_dir = wp_upload_dir();

@@ -175,7 +175,6 @@ class PortalHandoverTest extends TestCase
             }
             return ++$wp->attachment;
         });
-        Functions\when('wp_delete_file')->alias('unlink');
 
         try {
             $result = (new Task_Runner())->apply_blueprint($payload);
@@ -251,6 +250,33 @@ class PortalHandoverTest extends TestCase
             'type' => E_WARNING, 'message' => 'Undefined variable $x', 'file' => '/tmp/x.php', 'line' => 1,
         ]);
         $this->assertSame($detailed, $runner->apply_blueprint($payload)['image_failures'][0]['reason']);
+    }
+
+    /**
+     * 2026-12-21: every image of one site was lost to "Call to undefined
+     * function wp_handle_sideload()". Another plugin there had loaded
+     * WordPress's `media.php` without `file.php`, and this plugin loaded
+     * all three admin files only when `media_handle_sideload()` was missing.
+     *
+     * @test
+     */
+    public function images_are_saved_when_other_code_loaded_only_part_of_the_media_library(): void
+    {
+        $payload = json_decode((string) file_get_contents(self::FIXTURE), true);
+        $wp      = $this->fake_wordpress();
+        $this->assertFalse(function_exists('wp_handle_sideload'), 'file.php must not be loaded before the plugin runs.');
+        Functions\when('media_handle_sideload')->alias(function ($file) use ($wp) {
+            // What WordPress does first in `media_handle_sideload()`.
+            \wp_handle_sideload($file, ['test_form' => false]);
+
+            return ++$wp->attachment;
+        });
+
+        $result = (new Task_Runner())->apply_blueprint($payload);
+
+        $this->assertSame([], $result['image_failures']);
+        $this->assertSame([self::POST_ID => 501], $wp->thumbnails);
+        $this->assertStringContainsString('wp-image-502', $wp->content);
     }
 
     /** @test */
@@ -368,6 +394,7 @@ class PortalHandoverTest extends TestCase
         Functions\when('media_handle_sideload')->alias(function () use ($wp) {
             return ++$wp->attachment;
         });
+        Functions\when('wp_delete_file')->alias('unlink');
         Functions\when('set_post_thumbnail')->alias(function ($post_id, $attachment_id) use ($wp) {
             $wp->thumbnails[$post_id] = $attachment_id;
             return true;
