@@ -68,6 +68,25 @@ class Task_Runner
     private const VISUAL_SETTINGS_TTL = 5 * MINUTE_IN_SECONDS;
 
     /**
+     * Post meta naming the delivered images that are not saved yet:
+     * `['slots' => string[], 'error' => string]`. Written before the first
+     * image is saved and removed after the last. A request that dies while
+     * an image is added to the media library leaves it behind, and the next
+     * delivery of the same run reports those images (2026-12-21: a site
+     * answered HTTP 500 there, the cloud pushed again, and the second push
+     * was answered "saved" because the post existed).
+     */
+    private const IMAGE_SAVE_META = '_structura_image_save_pending';
+
+    private const IMAGE_SAVE_INTERRUPTED = 'Your site stopped with an error while saving this image.';
+
+    /** @var int Post whose images are being saved in this request, 0 when none. */
+    private static $saving_images_for = 0;
+
+    /** @var bool Whether the end-of-request check of {@see self::$saving_images_for} is registered. */
+    private static $image_save_watch_registered = false;
+
+    /**
      * Resolve the activation's visual settings for use at image-gen
      * time. Reads the cloud's `visualSettings/global` doc — cloud is
      * the single source of truth as of 2026-05-01 (memory:
@@ -657,7 +676,15 @@ class Task_Runner
             ];
         }, 999, 4);
 
-        $id = media_handle_sideload($file_array, $post_id, $image_data['alt'] ?? get_the_title($post_id));
+        try {
+            $id = media_handle_sideload($file_array, $post_id, $image_data['alt'] ?? get_the_title($post_id));
+        } catch (\Throwable $e) {
+            // Code hooked into the upload threw: the request goes on, so the
+            // filter and the half-saved file must not stay behind.
+            remove_all_filters('wp_check_filetype_and_ext');
+            wp_delete_file($processed_path);
+            throw $e;
+        }
 
         remove_all_filters('wp_check_filetype_and_ext');
 
@@ -1629,10 +1656,18 @@ class Task_Runner
     ): array {
         $handled = [];
 
+        $pending = [];
         foreach (['featured', 'body'] as $slot) {
-            if ( ! isset($images[$slot]) || ! is_array($images[$slot])) {
-                continue;
+            if (isset($images[$slot]) && is_array($images[$slot])) {
+                $pending[] = $slot;
             }
+        }
+        if ($pending !== []) {
+            update_post_meta($post_id, self::IMAGE_SAVE_META, ['slots' => $pending]);
+            self::watch_image_save($post_id);
+        }
+
+        foreach ($pending as $slot) {
             $entry = $images[$slot];
             $url   = isset($entry['url']) ? (string) $entry['url'] : '';
             if ($url === '') {
@@ -1643,6 +1678,7 @@ class Task_Runner
                     Log_Steps::VISUALS,
                     ['post_id' => $post_id, 'slot' => $slot]
                 );
+                $this->finish_image_slot($post_id, $pending, $slot);
                 continue;
             }
 
@@ -1750,16 +1786,20 @@ class Task_Runner
                 // which path served them.
                 $total = (int) get_option('structura_stat_generated_images', 0);
                 update_option('structura_stat_generated_images', $total + 1);
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
+                // `\Throwable`, not `\Exception`: code another plugin hooks
+                // into media uploads can throw a PHP `Error`, which ended the
+                // request with HTTP 500 mid-image (2026-12-21).
                 $handled[$slot] = false;
                 // The reason has to leave the site: `Log_Service::add` stores
                 // nothing, and until 2026-12-20 a slot that failed here was
                 // reported to nobody, so the run read "succeeded" over a post
                 // without its images.
-                $failures[] = ['slot' => $slot, 'reason' => $e->getMessage()];
+                $reason     = self::describe_throwable($e);
+                $failures[] = ['slot' => $slot, 'reason' => $reason];
                 $this->log(
                     'warning',
-                    sprintf('Inline image sideload failed for slot=%s: %s', $slot, $e->getMessage()),
+                    sprintf('Inline image sideload failed for slot=%s: %s', $slot, $reason),
                     $campaign_id,
                     Log_Steps::VISUALS,
                     [
@@ -1769,9 +1809,128 @@ class Task_Runner
                     ]
                 );
             }
+            $this->finish_image_slot($post_id, $pending, $slot);
         }
 
         return $handled;
+    }
+
+    /** Takes `$slot` off the list of images still to save; the list goes with its last slot. */
+    private function finish_image_slot(int $post_id, array &$pending, string $slot): void
+    {
+        $pending = array_values(array_diff($pending, [$slot]));
+        if ($pending === []) {
+            delete_post_meta($post_id, self::IMAGE_SAVE_META);
+            self::$saving_images_for = 0;
+
+            return;
+        }
+        update_post_meta($post_id, self::IMAGE_SAVE_META, ['slots' => $pending]);
+    }
+
+    /** Notes the post whose images are being saved and has PHP call back when the request ends. */
+    private static function watch_image_save(int $post_id): void
+    {
+        self::$saving_images_for = $post_id;
+        if (self::$image_save_watch_registered) {
+            return;
+        }
+        self::$image_save_watch_registered = true;
+        register_shutdown_function(static function (): void {
+            if (self::$saving_images_for > 0) {
+                self::record_interrupted_image_save(self::$saving_images_for, error_get_last());
+            }
+        });
+    }
+
+    /**
+     * Stores the fatal error that ended a request while the images of
+     * `$post_id` were being saved, next to the list of images still to save.
+     * PHP calls this as such a request ends. Anything that is not a fatal
+     * error is ignored: a warning did not stop the request.
+     *
+     * @param int        $post_id    Post whose images were being saved.
+     * @param array|null $last_error What `error_get_last()` returned.
+     */
+    public static function record_interrupted_image_save(int $post_id, ?array $last_error): void
+    {
+        $fatal = E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR;
+        if ( ! is_array($last_error) || ((int) ($last_error['type'] ?? 0) & $fatal) === 0) {
+            return;
+        }
+        $state = get_post_meta($post_id, self::IMAGE_SAVE_META, true);
+        if ( ! is_array($state) || empty($state['slots'])) {
+            return;
+        }
+        $state['error'] = sprintf(
+            '%s (%s:%d)',
+            self::short_error_text((string) ($last_error['message'] ?? '')),
+            self::short_path((string) ($last_error['file'] ?? '')),
+            (int) ($last_error['line'] ?? 0)
+        );
+        update_post_meta($post_id, self::IMAGE_SAVE_META, $state);
+    }
+
+    /**
+     * Returns the images of `$post_id` an earlier request was still to save
+     * when it ended, as `{slot, reason}` entries; empty when none were left.
+     * Two deliveries of one run racing each other can list an image the first
+     * is about to save; a warning on a complete post was chosen over silence
+     * on a post that lost its images.
+     *
+     * @return array<int, array{slot:string, reason:string}>
+     */
+    private function images_never_saved(int $post_id): array
+    {
+        $state = get_post_meta($post_id, self::IMAGE_SAVE_META, true);
+        if ( ! is_array($state) || empty($state['slots']) || ! is_array($state['slots'])) {
+            return [];
+        }
+        $reason = self::IMAGE_SAVE_INTERRUPTED;
+        if ( ! empty($state['error']) && is_string($state['error'])) {
+            $reason .= ' PHP reported: ' . $state['error'];
+        }
+        $failures = [];
+        foreach (['featured', 'body'] as $slot) {
+            if (in_array($slot, $state['slots'], true)) {
+                $failures[] = ['slot' => $slot, 'reason' => $reason];
+            }
+        }
+
+        return $failures;
+    }
+
+    /** Returns the message of `$e`, with the file that threw it when that file is not this plugin's. */
+    private static function describe_throwable(\Throwable $e): string
+    {
+        $message = self::short_error_text($e->getMessage());
+        $file    = str_replace('\\', '/', $e->getFile());
+        $own     = str_replace('\\', '/', dirname(__DIR__)) . '/';
+        if (strpos($file, $own) === 0) {
+            return $message;
+        }
+
+        return sprintf('%s (thrown in %s:%d)', $message, self::short_path($file), $e->getLine());
+    }
+
+    /** Returns the first line of a PHP error message, server paths shortened, at most 300 characters. */
+    private static function short_error_text(string $message): string
+    {
+        $first_line = trim((string) strtok($message, "\r\n"));
+        $shortened  = preg_replace('#[^\s\'"(]*[/\\\\](wp-content|wp-includes|wp-admin)[/\\\\]#', '$1/', $first_line);
+
+        return substr(is_string($shortened) ? $shortened : $first_line, 0, 300);
+    }
+
+    /** Returns `$file` from its WordPress folder on (`wp-content/…`), or its file name alone. */
+    private static function short_path(string $file): string
+    {
+        $file = str_replace('\\', '/', $file);
+        if (preg_match('#(?:^|/)((?:wp-content|wp-includes|wp-admin)/.*)$#', $file, $m)) {
+            return $m[1];
+        }
+
+        return basename($file);
     }
 
     // `queue_image_tasks` and `enqueue_image_task` retired in Phase 1.0h
@@ -2260,7 +2419,10 @@ class Task_Runner
                     Log_Steps::CONTENT_GENERATION,
                     ['post_id' => $existing_post_id, 'campaign_run_id' => $campaign_run_id]
                 );
-                return ['post_id' => $existing_post_id, 'image_failures' => []];
+                return [
+                    'post_id'        => $existing_post_id,
+                    'image_failures' => $this->images_never_saved($existing_post_id),
+                ];
             }
         }
 

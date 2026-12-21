@@ -59,6 +59,7 @@ class PortalHandoverTest extends TestCase
         $this->assertSame(self::POST_ID, $first['post_id']);
         $this->assertSame([], $first['image_failures']);
         $this->assertSame(self::POST_ID, $second['post_id']);
+        $this->assertSame([], $second['image_failures'], 'Both images were saved the first time.');
         $this->assertCount(1, $wp->inserts, 'One draft, however often it is pulled.');
 
         $insert = $wp->inserts[0];
@@ -147,6 +148,109 @@ class PortalHandoverTest extends TestCase
         $this->assertSame(self::POST_ID, $result['post_id']);
         $this->assertSame([], $wp->thumbnails);
         $this->assertStringContainsString('wp-image-501', $wp->content);
+    }
+
+    /**
+     * 2026-12-21: the same customer's site answered the push with HTTP 500
+     * while the featured image was added to the media library. Code hooked
+     * into media uploads on that site threw an error the plugin did not
+     * catch, so the request died and nothing was reported.
+     *
+     * @test
+     */
+    public function an_error_thrown_by_other_code_while_an_image_is_saved_is_reported_with_its_origin(): void
+    {
+        $payload = json_decode((string) file_get_contents(self::FIXTURE), true);
+        $wp      = $this->fake_wordpress();
+        // Another plugin's upload hook, in a file of its own.
+        $site = sys_get_temp_dir() . '/structura-site-' . uniqid();
+        $hook = $site . '/wp-content/plugins/media-helper/hooks.php';
+        mkdir(dirname($hook), 0777, true);
+        file_put_contents($hook, "<?php\nthrow new \\TypeError('Unsupported operand types: string + int');\n");
+        $featured_file = '';
+        Functions\when('media_handle_sideload')->alias(function ($file) use ($wp, $hook, &$featured_file) {
+            if ($featured_file === '') {
+                $featured_file = $file['tmp_name'];
+                require $hook;
+            }
+            return ++$wp->attachment;
+        });
+        Functions\when('wp_delete_file')->alias('unlink');
+
+        try {
+            $result = (new Task_Runner())->apply_blueprint($payload);
+        } finally {
+            unlink($hook);
+            rmdir(dirname($hook));
+            rmdir(dirname($hook, 2));
+            rmdir(dirname($hook, 3));
+            rmdir($site);
+        }
+
+        $this->assertSame([[
+            'slot'   => 'featured',
+            'reason' => 'Unsupported operand types: string + int (thrown in wp-content/plugins/media-helper/hooks.php:2)',
+        ]], $result['image_failures']);
+        // The article and the other image are kept; the half-saved file is not.
+        $this->assertSame(self::POST_ID, $result['post_id']);
+        $this->assertStringContainsString('wp-image-501', $wp->content);
+        $this->assertFileDoesNotExist($featured_file);
+    }
+
+    /**
+     * A site can also die without throwing: out of memory, out of time, or
+     * another plugin ending the request. The cloud then pushes again, and
+     * until 2026-12-21 the plugin answered that second push with "saved, no
+     * image problems" because the post already existed.
+     *
+     * @test
+     */
+    public function a_repeated_push_reports_the_images_a_dead_first_attempt_never_saved(): void
+    {
+        $payload = json_decode((string) file_get_contents(self::FIXTURE), true);
+        $wp      = $this->fake_wordpress();
+        // The first request dies inside the media library while the featured
+        // image is saved: keep the stored state of that moment.
+        $at_death = null;
+        Functions\when('media_handle_sideload')->alias(function () use ($wp, &$at_death) {
+            if ($at_death === null) {
+                $at_death = $wp->meta;
+            }
+            return ++$wp->attachment;
+        });
+        $runner = new Task_Runner();
+        $runner->apply_blueprint($payload);
+        $wp->meta = $at_death;
+
+        $generic = 'Your site stopped with an error while saving this image.';
+        $this->assertSame([
+            'post_id'        => self::POST_ID,
+            'image_failures' => [
+                ['slot' => 'featured', 'reason' => $generic],
+                ['slot' => 'body', 'reason' => $generic],
+            ],
+        ], $runner->apply_blueprint($payload));
+
+        // PHP names the fatal error as the request ends; the next push carries it.
+        Task_Runner::record_interrupted_image_save(self::POST_ID, [
+            'type'    => E_ERROR,
+            'message' => 'Allowed memory size of 268435456 bytes exhausted (tried to allocate 20480 bytes)',
+            'file'    => '/home/site/public_html/wp-includes/class-wp-image-editor-gd.php',
+            'line'    => 118,
+        ]);
+        $detailed = $generic . ' PHP reported: Allowed memory size of 268435456 bytes exhausted'
+            . ' (tried to allocate 20480 bytes) (wp-includes/class-wp-image-editor-gd.php:118)';
+        $this->assertSame([
+            ['slot' => 'featured', 'reason' => $detailed],
+            ['slot' => 'body', 'reason' => $detailed],
+        ], $runner->apply_blueprint($payload)['image_failures']);
+        $this->assertCount(1, $wp->inserts);
+
+        // A warning or notice is not what stopped the request.
+        Task_Runner::record_interrupted_image_save(self::POST_ID, [
+            'type' => E_WARNING, 'message' => 'Undefined variable $x', 'file' => '/tmp/x.php', 'line' => 1,
+        ]);
+        $this->assertSame($detailed, $runner->apply_blueprint($payload)['image_failures'][0]['reason']);
     }
 
     /** @test */
@@ -244,6 +348,13 @@ class PortalHandoverTest extends TestCase
         });
         Functions\when('update_post_meta')->alias(function ($id, $key, $value) use ($wp) {
             $wp->meta[$id][$key] = $value;
+            return true;
+        });
+        Functions\when('get_post_meta')->alias(function ($id, $key = '', $single = false) use ($wp) {
+            return $wp->meta[$id][$key] ?? '';
+        });
+        Functions\when('delete_post_meta')->alias(function ($id, $key) use ($wp) {
+            unset($wp->meta[$id][$key]);
             return true;
         });
         Functions\when('wp_remote_get')->alias(function ($url) use ($wp) {

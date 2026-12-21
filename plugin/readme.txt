@@ -322,6 +322,14 @@ logs, and settings unless you explicitly turn the toggle on first.
 
 == Changelog ==
 
+= 2.51.1 =
+* Fixed: when another plugin's error stops an image from being saved,
+  the article and its other image are kept, and the run shows a warning
+  that names where the error came from. Before, the site answered with a
+  server error and the run still read as successful.
+* Fixed: when the site stops completely while saving images, the run
+  shows a warning for the images that were not saved.
+
 = 2.51.0 =
 * Fixed: when your site cannot save a generated image, the run shows a
   warning with the reason. Before, the article arrived without the image
@@ -660,6 +668,11 @@ repository:
 [github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md](https://github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md)
 
 == Upgrade Notice ==
+
+= 2.51.1 =
+A run now warns you when an error on your site stops a generated image
+from being saved, and names where the error came from. Safe upgrade. No
+database migrations.
 
 = 2.51.0 =
 A run now warns you, with the reason, when your site cannot save a

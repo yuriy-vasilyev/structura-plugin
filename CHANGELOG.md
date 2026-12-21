@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.51.1](https://github.com/yuriy-vasilyev/structura-core/compare/v2.51.0...v2.51.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **plugin:** report an image lost to an error or a dead request ([03db12b](https://github.com/yuriy-vasilyev/structura-core/commit/03db12b2256eae0c134ff33c72c0c207b7fdd6ed))
+
 ## [2.51.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.50.0...v2.51.0) (2026-12-20)
 
 
