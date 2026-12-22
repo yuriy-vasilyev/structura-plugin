@@ -765,6 +765,12 @@ msgstr ""
 "Añade una sección numerada de pasos de acción con marcado de esquema HowTo "
 "para los resultados enriquecidos de Google."
 
+msgid "Include key takeaways"
+msgstr "Incluir puntos clave"
+
+msgid "Add a short Key takeaways list after the introduction."
+msgstr "Añade una lista breve de puntos clave después de la introducción."
+
 #: .tmp-wporg/structura/includes/Core/SEO_Rules_Registry.php:60
 #: plugin/includes/Core/SEO_Rules_Registry.php:60
 msgid "Include statistics"
@@ -6559,6 +6565,9 @@ msgstr "Sección de preguntas frecuentes"
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:1071
 msgid "Action steps"
 msgstr "Pasos de acción"
+
+msgid "Key takeaways"
+msgstr "Puntos clave"
 
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:1076
 msgid "Supporting statistics"

@@ -32,6 +32,25 @@ class SeoRulesRegistryTest extends TestCase
     }
 
     /**
+     * Key takeaways (specs/key-takeaways.md §6) are a paid rule in the same
+     * group as the action steps, right after them.
+     *
+     * @test
+     */
+    public function key_takeaways_are_a_paid_rule_after_the_action_steps(): void
+    {
+        $rules = SEO_Rules_Registry::get_all();
+
+        $this->assertSame([
+            'label'       => 'Include key takeaways',
+            'description' => 'Add a short Key takeaways list after the introduction.',
+            'plan'        => 'byok',
+        ], $rules['include_key_takeaways'] ?? null);
+        $ids = array_keys($rules);
+        $this->assertSame('include_key_takeaways', $ids[array_search('include_action_steps', $ids, true) + 1]);
+    }
+
+    /**
      * Owner, 2026-11-20: the references list shapes what goes into the post,
      * so the campaign pages show it with the always-visible content settings,
      * not in SEO Directives. Every other rule stays in SEO Directives.

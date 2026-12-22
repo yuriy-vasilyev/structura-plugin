@@ -424,7 +424,12 @@ class Block_Serializer
             $block['content'] ?? ''));
 
         foreach ($items as $item) {
-            $clean = preg_replace('/^[-*•\d.]+\s+/', '', trim($item));
+            // A bullet or a numbering ("1.", "2.1.") the model wrote before
+            // the text. A bare number is the text itself: until 2026-12-22
+            // "90 days is the usual notice" lost its "90". Same rule as
+            // functions/src/headless/posts/wpHandover.ts.
+            $item  = trim($item);
+            $clean = preg_replace('/^(?:[-*•]+|\d+(?:\.\d+)*\.)\s+/u', '', $item) ?? $item;
             if (empty($clean)) {
                 continue;
             }

@@ -85,10 +85,15 @@ export const getProviderVisual = (id: string): ProviderVisual =>
  *
  * `references_list` is off by default everywhere (specs/study-lookup.md
  * §12.3).
+ *
+ * `include_key_takeaways` is on for new campaigns only
+ * (specs/key-takeaways.md §9.1): a campaign saved before the rule lacks the
+ * key and stays off, so never merge these defaults into a loaded campaign.
  */
 export const DEFAULT_SEO_RULES: SeoOptimizationRules = {
   include_faq_section: true,
   include_action_steps: true,
+  include_key_takeaways: true,
   include_statistics: true,
   internal_link_optimization: true,
   outbound_link_authority: true,

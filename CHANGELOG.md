@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.53.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.52.0...v2.53.0) (2026-12-22)
+
+
+### Features
+
+* add a key takeaways option for posts ([60e3fca](https://github.com/yuriy-vasilyev/structura-core/commit/60e3fca65dce933b39ad5ceff90c06d9f3cf6c10))
+* **functions:** keep a list of each site's published posts ([4b606d1](https://github.com/yuriy-vasilyev/structura-core/commit/4b606d146ffd9f4348f08b874ef191007c3b0b42))
+* **www:** add the launched.tools badge to the footer ([6c989ff](https://github.com/yuriy-vasilyev/structura-core/commit/6c989ff9bd873a6a7f01408222f2172303257c1c))
+* **www:** make the hero eyebrow the h1 on selling pages ([76dd593](https://github.com/yuriy-vasilyev/structura-core/commit/76dd5939a17de6da17a847ed83b0ace711adf29d))
+* **www:** move the landing pages onto the page frame ([96f5e07](https://github.com/yuriy-vasilyev/structura-core/commit/96f5e07cd232a1045b034efdd375ee0f44d24642))
+* **www:** set researched head terms as the selling-page h1 texts ([13b68bf](https://github.com/yuriy-vasilyev/structura-core/commit/13b68bfed0e5c452b5a0f6b8b8b44893a5984c38))
+
+
+### Bug Fixes
+
+* **plugin:** keep a number that starts a list item ([09f53d5](https://github.com/yuriy-vasilyev/structura-core/commit/09f53d5d9a264a1a6d088bb93dbaab509190dc3f))
+* **plugin:** report the new version after an update, not the old one ([4da39a6](https://github.com/yuriy-vasilyev/structura-core/commit/4da39a69b5f7416a28b89be25b8d31266d900564))
+* **web:** show a verified IndexNow key file as Verified in the portal ([021153d](https://github.com/yuriy-vasilyev/structura-core/commit/021153d10f657ce6157045d13248750767460e91))
+* **www:** darken the hero eyebrow's light gradient to pass contrast ([b96d8e7](https://github.com/yuriy-vasilyev/structura-core/commit/b96d8e73112ff8e6b7aa59df602e8391e55eb36f))
+
 ## [2.52.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.51.1...v2.52.0) (2026-12-21)
 
 

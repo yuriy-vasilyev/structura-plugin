@@ -228,8 +228,11 @@ class Loader
         // dashboard widgets before this one.
         Dashboard_Widget::init();
 
-        // Eagerly sync plugin version to Firestore when the plugin is updated
+        // Clean up retired state when the plugin is updated.
         add_action('upgrader_process_complete', [self::class, 'on_plugin_updated'], 10, 2);
+
+        // Tell the cloud the plugin's version on the first request after an update.
+        License_Manager::register_version_sync();
 
         add_action('structura_daily_license_check', [License_Manager::class, 'verify_health']);
 
@@ -341,9 +344,10 @@ class Loader
     }
 
     /**
-     * Fires after WordPress completes a plugin update.
-     * Eagerly syncs the new plugin version to the cloud activation record
-     * so the Firestore document stays current for dashboard/analytics.
+     * Fires after WordPress completes a plugin update, in the request that
+     * performed it, where the old code is still loaded. Removes retired
+     * state. The new version is reported by
+     * {@see License_Manager::queue_version_sync_on_new_version()}.
      *
      * @param \WP_Upgrader $upgrader
      * @param array        $hook_extra
@@ -376,9 +380,6 @@ class Loader
         delete_option('structura_debug_mode_enabled');
         delete_option('structura_debug_mode_enabled_until');
         Log_Service::drop_table();
-
-        // Fire a non-blocking version sync to the cloud
-        License_Manager::sync_version_to_cloud();
     }
 
     private function define_admin_hooks(): void

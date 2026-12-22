@@ -770,6 +770,12 @@ msgstr ""
 "Füge einen nummerierten Abschnitt mit Handlungsschritten und HowTo-Schema-"
 "Markup für Google-Rich-Results hinzu."
 
+msgid "Include key takeaways"
+msgstr "Das Wichtigste in Kürze einschließen"
+
+msgid "Add a short Key takeaways list after the introduction."
+msgstr "Füge nach der Einleitung eine kurze Liste mit den Kernaussagen hinzu."
+
 #: .tmp-wporg/structura/includes/Core/SEO_Rules_Registry.php:60
 #: plugin/includes/Core/SEO_Rules_Registry.php:60
 msgid "Include statistics"
@@ -6578,6 +6584,9 @@ msgstr "FAQ-Bereich"
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:1071
 msgid "Action steps"
 msgstr "Handlungsschritte"
+
+msgid "Key takeaways"
+msgstr "Das Wichtigste in Kürze"
 
 #: client/src/features/campaigns/routes/GeneratePostPage.tsx:1076
 msgid "Supporting statistics"

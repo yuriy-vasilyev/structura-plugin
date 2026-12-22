@@ -161,10 +161,12 @@ describe("buildCampaignDefaults values", () => {
     for (const s of [seed(), seed({ allowedProviders: null })]) {
       expect(buildCampaignDefaults(null, s).seoRules).not.toContain("references_list");
     }
-    // The seven rules that were on before it are on, in the same order.
+    // Every other rule is on, in this order.
     expect(buildCampaignDefaults(null, seed()).seoRules).toEqual([
       "include_faq_section",
       "include_action_steps",
+      // On for new campaigns since 2026-12-22 (specs/key-takeaways.md §9.1).
+      "include_key_takeaways",
       "include_statistics",
       "internal_link_optimization",
       "outbound_link_authority",

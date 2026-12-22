@@ -26,6 +26,7 @@ import { RECOMMENDATIONS } from "./recommendations";
 export const SEO_RULES = [
   "include_faq_section",
   "include_action_steps",
+  "include_key_takeaways",
   "include_statistics",
   "internal_link_optimization",
   "outbound_link_authority",

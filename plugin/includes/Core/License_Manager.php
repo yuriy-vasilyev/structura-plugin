@@ -653,10 +653,45 @@ class License_Manager
         ];
     }
 
+    /** Action Scheduler hook that sends the version report. */
+    public const VERSION_SYNC_HOOK = 'structura_sync_plugin_version';
+
+    /** Option: the plugin version a report was last queued for. */
+    private const REPORTED_VERSION_OPTION = 'structura_reported_plugin_version';
+
+    /** Hooks the version report: queued on `init`, sent by {@see self::VERSION_SYNC_HOOK}. */
+    public static function register_version_sync(): void
+    {
+        add_action('init', [self::class, 'queue_version_sync_on_new_version'], 20);
+        add_action(self::VERSION_SYNC_HOOK, [self::class, 'sync_version_to_cloud']);
+    }
+
     /**
-     * Eagerly sync the current plugin + WP version to the cloud activation record.
-     * Called after plugin updates via upgrader_process_complete hook, and also
-     * piggybacks on the daily health check.
+     * Queues one version report when the running plugin is not the version a
+     * report was last queued for: the first request after an update, however
+     * the update was made. Without Action Scheduler nothing is recorded, so a
+     * later request tries again.
+     *
+     * Not sent from `upgrader_process_complete`: that request still runs the
+     * old code, so every report carried the version from before the update
+     * and the activation record caught up a day later (2026-12-21).
+     */
+    public static function queue_version_sync_on_new_version(): void
+    {
+        if (get_option(self::REPORTED_VERSION_OPTION) === STRUCTURA_VERSION) {
+            return;
+        }
+        if ( ! function_exists('as_enqueue_async_action')) {
+            return;
+        }
+        update_option(self::REPORTED_VERSION_OPTION, STRUCTURA_VERSION);
+        as_enqueue_async_action(self::VERSION_SYNC_HOOK, [], STRUCTURA_AS_GROUP);
+    }
+
+    /**
+     * Sends the running plugin and WordPress versions to the cloud activation
+     * record. Runs as {@see self::VERSION_SYNC_HOOK}; the daily health check
+     * sends the same versions on its own.
      */
     public static function sync_version_to_cloud(): void
     {

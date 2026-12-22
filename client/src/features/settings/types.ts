@@ -102,6 +102,7 @@ export interface UnifiedSettings {
 export type SeoRuleName =
   | "include_faq_section"
   | "include_action_steps"
+  | "include_key_takeaways"
   | "include_statistics"
   | "internal_link_optimization"
   | "outbound_link_authority"
@@ -110,8 +111,14 @@ export type SeoRuleName =
   | "entity_coverage";
 
 export type SeoOptimizationRules = {
-  [key in Exclude<SeoRuleName, "references_list">]: boolean;
+  [key in Exclude<SeoRuleName, "references_list" | "include_key_takeaways">]: boolean;
 } & {
+  /**
+   * The key takeaways list (specs/key-takeaways.md §2). Optional on read:
+   * campaigns saved before the rule existed lack the key, and a missing key
+   * means off.
+   */
+  include_key_takeaways?: boolean;
   /**
    * The references list (specs/study-lookup.md §12.3). Optional on read:
    * campaigns saved before the rule existed lack the key, and a missing key

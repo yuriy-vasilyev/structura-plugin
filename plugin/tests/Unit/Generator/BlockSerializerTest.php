@@ -468,6 +468,46 @@ class BlockSerializerTest extends TestCase
         $this->assertStringContainsString('"ordered":true', $html);
     }
 
+    /**
+     * Regression, 2026-12-22: a list item that starts with a number lost it.
+     * "90 days is the usual notice" was published as "days is the usual
+     * notice", because any leading digits counted as a list marker.
+     *
+     * @test
+     */
+    public function it_keeps_a_number_that_starts_a_list_item(): void
+    {
+        $html = $this->render_block('core/list', [
+            'content'  => '',
+            'children' => [
+                '90 days is the usual notice',
+                '3.5 percent of pages rank',
+                '2024 changed the rules',
+            ],
+            'attrs'    => ['ordered' => false],
+        ]);
+
+        $this->assertStringContainsString('<li>90 days is the usual notice</li>', $html);
+        $this->assertStringContainsString('<li>3.5 percent of pages rank</li>', $html);
+        $this->assertStringContainsString('<li>2024 changed the rules</li>', $html);
+    }
+
+    /** @test */
+    public function it_strips_the_markers_a_model_writes_before_a_list_item(): void
+    {
+        $html = $this->render_block('core/list', [
+            'content'  => '',
+            'children' => ['- Dash item', '* Star item', '• Bullet item', '1. Numbered item', '2.1. Nested number'],
+            'attrs'    => ['ordered' => false],
+        ]);
+
+        $this->assertStringContainsString('<li>Dash item</li>', $html);
+        $this->assertStringContainsString('<li>Star item</li>', $html);
+        $this->assertStringContainsString('<li>Bullet item</li>', $html);
+        $this->assertStringContainsString('<li>Numbered item</li>', $html);
+        $this->assertStringContainsString('<li>Nested number</li>', $html);
+    }
+
     /** @test */
     public function lists_strip_bullet_prefixes(): void
     {
@@ -689,6 +729,52 @@ class BlockSerializerTest extends TestCase
         $this->assertEquals(1, substr_count($html, '<!-- wp:list '));
         $this->assertStringContainsString('A', $html);
         $this->assertStringContainsString('D', $html);
+    }
+
+    // ──────────────────────────────────────────────────────────────────────
+    //  KEY TAKEAWAYS
+    // ──────────────────────────────────────────────────────────────────────
+
+    /**
+     * The cloud sends the key takeaways as an ordinary heading and list in the
+     * body (specs/key-takeaways.md §4), so an installed plugin renders them
+     * without knowing the option. The cloud ties a number that starts a point
+     * to the next word with a no-break space, because the list renderer cuts
+     * "90 " off as a list marker. The marker class on the heading is read by
+     * hosted blogs only.
+     *
+     * @test
+     */
+    public function key_takeaways_render_as_a_core_heading_and_list_after_the_introduction(): void
+    {
+        $html = $this->serializer->serialize_post([
+            'blocks' => [
+                ['type' => 'core/paragraph', 'content' => 'Intro.'],
+                [
+                    'type'    => 'core/heading',
+                    'content' => 'Key takeaways',
+                    'attrs'   => ['level' => 2, 'className' => 'structura-takeaways'],
+                ],
+                [
+                    'type'     => 'core/list',
+                    'content'  => '',
+                    'attrs'    => ['ordered' => false],
+                    'children' => ["90\u{00a0}days is the usual notice.", 'A verbal notice does not count.'],
+                ],
+                ['type' => 'core/heading', 'content' => 'How notice works', 'attrs' => ['level' => 2]],
+            ],
+        ]);
+
+        $this->assertStringContainsString(
+            "<p>Intro.</p>\n<!-- /wp:paragraph -->\n"
+            . "<!-- wp:heading {\"level\":2} -->\n<h2 class=\"wp-block-heading\">Key takeaways</h2>\n<!-- /wp:heading -->\n"
+            . "<!-- wp:list {\"ordered\":false} -->\n<ul class=\"wp-block-list\">"
+            . "<!-- wp:list-item -->\n<li>90\u{00a0}days is the usual notice.</li>\n<!-- /wp:list-item -->\n"
+            . "<!-- wp:list-item -->\n<li>A verbal notice does not count.</li>\n<!-- /wp:list-item -->\n"
+            . "</ul>\n<!-- /wp:list -->\n"
+            . "<!-- wp:heading {\"level\":2} -->\n<h2 class=\"wp-block-heading\">How notice works</h2>",
+            $html
+        );
     }
 
     // ──────────────────────────────────────────────────────────────────────

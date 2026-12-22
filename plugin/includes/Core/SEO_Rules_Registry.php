@@ -59,6 +59,11 @@ class SEO_Rules_Registry
                 'description' => __('Add a numbered Action Steps section with HowTo schema markup for Google rich results.', 'structura'),
                 'plan'        => 'byok',
             ],
+            'include_key_takeaways'      => [
+                'label'       => __('Include key takeaways', 'structura'),
+                'description' => __('Add a short Key takeaways list after the introduction.', 'structura'),
+                'plan'        => 'byok',
+            ],
             'include_statistics'         => [
                 'label'       => __('Include statistics', 'structura'),
                 'description' => __('Integrate relevant statistics to support the content.', 'structura'),

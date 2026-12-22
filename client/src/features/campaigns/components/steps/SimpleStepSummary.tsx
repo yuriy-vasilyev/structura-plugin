@@ -316,6 +316,12 @@ export const SimpleStepSummary = ({ isSimpleMode = false }: SimpleStepSummaryPro
         locked: !hasPro,
         requiredPlan: "byok",
       },
+      {
+        label: __("Key takeaways", "structura"),
+        enabled: intelligence.seoRules.include_key_takeaways === true,
+        locked: !hasPro,
+        requiredPlan: "byok",
+      },
     ];
 
     // Only show "locked" for features the user doesn't have access to

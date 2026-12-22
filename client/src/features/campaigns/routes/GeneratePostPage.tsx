@@ -1067,6 +1067,11 @@ const GeneratePostPage = () => {
               onChange={(v) => updateSeoRule("include_action_steps", v)}
             />
             <SeoToggle
+              label={__("Key takeaways", "structura")}
+              checked={formData.intelligence.seoRules.include_key_takeaways === true}
+              onChange={(v) => updateSeoRule("include_key_takeaways", v)}
+            />
+            <SeoToggle
               label={__("Supporting statistics", "structura")}
               checked={formData.intelligence.seoRules.include_statistics}
               onChange={(v) => updateSeoRule("include_statistics", v)}

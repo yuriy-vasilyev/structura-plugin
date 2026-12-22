@@ -38,6 +38,7 @@ export const normalizePostStatus = (value: unknown): CampaignPostStatus =>
 const NO_SEO_RULES: SeoOptimizationRules = {
   include_faq_section: false,
   include_action_steps: false,
+  include_key_takeaways: false,
   include_statistics: false,
   internal_link_optimization: false,
   outbound_link_authority: false,

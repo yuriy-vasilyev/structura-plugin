@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T12:54:11+00:00\n"
+"POT-Creation-Date: 2026-12-22T10:18:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: structura\n"
@@ -706,12 +706,12 @@ msgid "Unknown error from server."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/License_Manager.php:675
-#: plugin/includes/Core/License_Manager.php:775
+#: plugin/includes/Core/License_Manager.php:810
 msgid "House voice"
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/License_Manager.php:676
-#: plugin/includes/Core/License_Manager.php:776
+#: plugin/includes/Core/License_Manager.php:811
 msgid ""
 "Write clearly and naturally for this site's audience. Adapt tone to the "
 "topic and keep guidance practical."
@@ -741,12 +741,12 @@ msgid ""
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/SEO_Rules_Registry.php:60
-#: plugin/includes/Core/SEO_Rules_Registry.php:63
+#: plugin/includes/Core/SEO_Rules_Registry.php:68
 msgid "Include statistics"
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/SEO_Rules_Registry.php:61
-#: plugin/includes/Core/SEO_Rules_Registry.php:64
+#: plugin/includes/Core/SEO_Rules_Registry.php:69
 msgid "Integrate relevant statistics to support the content."
 msgstr ""
 
@@ -759,22 +759,22 @@ msgid "Add a number to the meta title to increase click-through rates."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/SEO_Rules_Registry.php:75
-#: plugin/includes/Core/SEO_Rules_Registry.php:73
+#: plugin/includes/Core/SEO_Rules_Registry.php:78
 msgid "Internal link optimization"
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/SEO_Rules_Registry.php:76
-#: plugin/includes/Core/SEO_Rules_Registry.php:74
+#: plugin/includes/Core/SEO_Rules_Registry.php:79
 msgid "Incorporate relevant internal links based on site context."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/SEO_Rules_Registry.php:80
-#: plugin/includes/Core/SEO_Rules_Registry.php:78
+#: plugin/includes/Core/SEO_Rules_Registry.php:83
 msgid "Outbound link authority"
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/SEO_Rules_Registry.php:81
-#: plugin/includes/Core/SEO_Rules_Registry.php:79
+#: plugin/includes/Core/SEO_Rules_Registry.php:84
 msgid "Add outbound links to high-authority external sources."
 msgstr ""
 
@@ -1552,32 +1552,40 @@ msgid ""
 "\"Connect to Structura Cloud\" first."
 msgstr ""
 
-#: plugin/includes/Core/SEO_Rules_Registry.php:88
+#: plugin/includes/Core/SEO_Rules_Registry.php:63
+msgid "Include key takeaways"
+msgstr ""
+
+#: plugin/includes/Core/SEO_Rules_Registry.php:64
+msgid "Add a short Key takeaways list after the introduction."
+msgstr ""
+
+#: plugin/includes/Core/SEO_Rules_Registry.php:93
 msgid "References list"
 msgstr ""
 
-#: plugin/includes/Core/SEO_Rules_Registry.php:89
+#: plugin/includes/Core/SEO_Rules_Registry.php:94
 msgid ""
 "Add a list of the studies and sources a post cites, in full, at the end of "
 "the post."
 msgstr ""
 
-#: plugin/includes/Core/SEO_Rules_Registry.php:101
+#: plugin/includes/Core/SEO_Rules_Registry.php:106
 msgid "E-E-A-T writing signals"
 msgstr ""
 
-#: plugin/includes/Core/SEO_Rules_Registry.php:102
+#: plugin/includes/Core/SEO_Rules_Registry.php:107
 msgid ""
 "Write with experience-first signals aligned with Google's helpful-content "
 "guidance: concrete specifics, answer-first sections, honest trade-offs, no "
 "filler."
 msgstr ""
 
-#: plugin/includes/Core/SEO_Rules_Registry.php:106
+#: plugin/includes/Core/SEO_Rules_Registry.php:111
 msgid "Entity coverage"
 msgstr ""
 
-#: plugin/includes/Core/SEO_Rules_Registry.php:107
+#: plugin/includes/Core/SEO_Rules_Registry.php:112
 msgid ""
 "Cover the key concepts and sub-topics that top-ranking pages cover, based on "
 "live search research."
@@ -1917,7 +1925,7 @@ msgstr ""
 #: client/src/components/Layout/Header.tsx:220
 #: client/src/components/Layout/Header.tsx:316
 #: client/src/features/account/components/AddonCard.tsx:177
-#: client/src/features/account/routes/AccountPage.tsx:456
+#: client/src/features/account/routes/AccountPage.tsx:457
 #: client/src/features/dashboard/components/UpgradeCard.tsx:48
 msgid "Upgrade"
 msgstr ""
@@ -2354,7 +2362,7 @@ msgstr ""
 #: client/src/features/campaigns/components/NewScheduleModal.tsx:515
 #: client/src/features/campaigns/components/RunAgainConfirmDialog.tsx:268
 #: client/src/features/campaigns/routes/EditCampaignPage.tsx:321
-#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1135
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1140
 #: client/src/features/channels/components/AddCredentialForm.tsx:344
 #: client/src/features/channels/components/AddWebhookForm.tsx:505
 #: client/src/features/channels/components/ConfigureConnectionModal.tsx:399
@@ -2548,7 +2556,7 @@ msgid "Active"
 msgstr ""
 
 #: client/src/features/account/routes/AccountPage.tsx:353
-#: client/src/features/account/routes/AccountPage.tsx:475
+#: client/src/features/account/routes/AccountPage.tsx:476
 msgid "Create Free Account"
 msgstr ""
 
@@ -2571,34 +2579,34 @@ msgstr ""
 msgid "License Key"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:448
+#: client/src/features/account/routes/AccountPage.tsx:449
 msgid "Paste your license key first."
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:455
+#: client/src/features/account/routes/AccountPage.tsx:456
 msgid "Connect Account"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:461
+#: client/src/features/account/routes/AccountPage.tsx:462
 msgid "No license key yet? It comes with your account."
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:492
+#: client/src/features/account/routes/AccountPage.tsx:493
 #: client/src/features/settings/routes/VisualsPage.tsx:1668
 msgid "View Pricing"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:504
+#: client/src/features/account/routes/AccountPage.tsx:505
 msgid "Cloud Connection Verified"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:514
+#: client/src/features/account/routes/AccountPage.tsx:515
 msgid ""
 "Your license is currently inactive. Please contact support if you believe "
 "this is an error."
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:528
+#: client/src/features/account/routes/AccountPage.tsx:529
 #: client/src/features/ai-engine/components/InstalledProviderCard.tsx:191
 #: client/src/features/ai-engine/components/InstalledProviderCard.tsx:216
 #: client/src/features/ai-engine/components/ProviderCard.tsx:143
@@ -2610,35 +2618,35 @@ msgstr ""
 msgid "Disconnect"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:565
+#: client/src/features/account/routes/AccountPage.tsx:566
 msgid "Documentation"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:568
+#: client/src/features/account/routes/AccountPage.tsx:569
 msgid "Learn how to master the Architect and configure custom personas."
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:592
+#: client/src/features/account/routes/AccountPage.tsx:593
 msgid "Support Portal"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:595
+#: client/src/features/account/routes/AccountPage.tsx:596
 msgid "Get help from our architects if you run into any issues."
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:618
+#: client/src/features/account/routes/AccountPage.tsx:619
 msgid "Community Forum"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:621
+#: client/src/features/account/routes/AccountPage.tsx:622
 msgid "Ask the community and browse existing support topics."
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:647
+#: client/src/features/account/routes/AccountPage.tsx:648
 msgid "Disconnect Account"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:648
+#: client/src/features/account/routes/AccountPage.tsx:649
 msgid ""
 "Are you sure? This site will revert to Anonymous Mode and all scheduled "
 "campaign work will stop. If you later activate a different license, you'll "
@@ -2646,19 +2654,19 @@ msgid ""
 "and channel connections won't transfer over."
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:656
+#: client/src/features/account/routes/AccountPage.tsx:657
 msgid "Delete permanently"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:657
+#: client/src/features/account/routes/AccountPage.tsx:658
 msgid "Disconnect Site"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:662
+#: client/src/features/account/routes/AccountPage.tsx:663
 msgid "Permanently delete all data for this site"
 msgstr ""
 
-#: client/src/features/account/routes/AccountPage.tsx:663
+#: client/src/features/account/routes/AccountPage.tsx:664
 msgid ""
 "Erases everything we store for this site — it can't be restored. Shared "
 "personas, AI keys and presets are kept."
@@ -2728,7 +2736,7 @@ msgstr ""
 #: client/src/features/dashboard/components/GscConnectBanner.tsx:86
 #: client/src/features/dashboard/components/GscSummaryCard.tsx:69
 #: client/src/features/onboarding/components/WizardGscConnectCard.tsx:238
-#: client/src/features/onboarding/components/WizardLicenseGate.tsx:134
+#: client/src/features/onboarding/components/WizardLicenseGate.tsx:135
 msgid "Connect"
 msgstr ""
 
@@ -3750,7 +3758,7 @@ msgstr ""
 
 #: client/src/features/campaigns/components/NewScheduleModal.tsx:165
 #: client/src/features/campaigns/components/NewScheduleModal.tsx:171
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:349
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:355
 #: client/src/features/campaigns/routes/EditCampaignPage.tsx:124
 msgid "Strategy"
 msgstr ""
@@ -3806,7 +3814,7 @@ msgid "Next Phase"
 msgstr ""
 
 #: client/src/features/campaigns/components/NewScheduleModal.tsx:542
-#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1151
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1156
 msgid "Generate Now"
 msgstr ""
 
@@ -4110,7 +4118,7 @@ msgid "Describe the post topic above first."
 msgstr ""
 
 #: client/src/features/campaigns/components/SeoTargetingSection.tsx:297
-#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1132
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1137
 msgid "Finding your best keyphrase…"
 msgstr ""
 
@@ -4841,70 +4849,75 @@ msgstr ""
 msgid "FAQ & Schema Markup"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:333
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:320
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1070
+msgid "Key takeaways"
+msgstr ""
+
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:339
 #: client/src/features/campaigns/components/steps/StepSummary.tsx:34
 msgid "Blueprint Review"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:337
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:343
 msgid ""
 "Smart defaults have been applied. Switch to Advanced mode to customize every "
 "detail."
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:342
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:348
 #: client/src/features/campaigns/components/steps/StepSummary.tsx:38
 msgid "Verify your generation parameters before launching."
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:343
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:349
 #: client/src/features/campaigns/components/steps/StepSummary.tsx:39
 msgid "Verify your autonomous parameters before deployment."
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:355
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:361
 msgid "No objective set"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:359
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:365
 msgid "Content Goal"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:359
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:365
 msgid "Campaign Mode"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:371
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:377
 msgid "Engine"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:385
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:391
 msgid "Persona:"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:394
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:400
 msgid "Features & SEO"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:402
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:408
 #: client/src/features/campaigns/components/steps/StepSummary.tsx:65
 msgid "Intelligence Score"
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:444
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:450
 #: client/src/features/campaigns/components/steps/StepSummary.tsx:165
 msgid ""
 "Your post will be queued for generation immediately via the WordPress "
 "background pulse."
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:449
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:455
 msgid ""
 "Smart defaults applied: all available blocks enabled, optimal post length, "
 "auto taxonomy. Switch to Advanced mode to customize."
 msgstr ""
 
-#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:453
+#: client/src/features/campaigns/components/steps/SimpleStepSummary.tsx:459
 #: client/src/features/campaigns/components/steps/StepSummary.tsx:169
 msgid ""
 "This roadmap will execute autonomously via the WordPress background pulse "
@@ -5341,7 +5354,7 @@ msgid_plural "%d long-tail variants ready as per-post keyphrases"
 msgstr[0] ""
 msgstr[1] ""
 
-#: client/src/features/campaigns/constants.ts:132
+#: client/src/features/campaigns/constants.ts:137
 msgid "This content was assisted by AI."
 msgstr ""
 
@@ -6278,25 +6291,25 @@ msgstr ""
 msgid "Action steps"
 msgstr ""
 
-#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1070
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1075
 msgid "Supporting statistics"
 msgstr ""
 
-#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1075
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1080
 msgid "Internal linking"
 msgstr ""
 
-#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1080
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1085
 msgid "Authority outbound links"
 msgstr ""
 
-#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1114
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1119
 msgid ""
 "Readability, keyphrase placement, SERP analysis, and meta fields are "
 "optimized automatically on every post."
 msgstr ""
 
-#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1143
+#: client/src/features/campaigns/routes/GeneratePostPage.tsx:1148
 msgid "Weekly post limit reached — your allowance resets on Monday."
 msgstr ""
 
@@ -7893,7 +7906,7 @@ msgid "Get started"
 msgstr ""
 
 #: client/src/features/dashboard/components/UpgradeCard.tsx:38
-#: client/src/features/onboarding/components/WizardLicenseGate.tsx:152
+#: client/src/features/onboarding/components/WizardLicenseGate.tsx:153
 msgid "Create your free account"
 msgstr ""
 
@@ -8704,11 +8717,11 @@ msgstr ""
 msgid "Starting the wizard…"
 msgstr ""
 
-#: client/src/features/onboarding/components/WizardLicenseGate.tsx:138
+#: client/src/features/onboarding/components/WizardLicenseGate.tsx:139
 msgid "Don't have a key yet?"
 msgstr ""
 
-#: client/src/features/onboarding/components/WizardLicenseGate.tsx:166
+#: client/src/features/onboarding/components/WizardLicenseGate.tsx:167
 msgid "Continue without an account for now"
 msgstr ""
 

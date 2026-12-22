@@ -794,6 +794,7 @@ class Campaign_Shape_Transformer_Test extends TestCase
         $this->assertSame([
             'include_faq_section'        => true,
             'include_action_steps'       => false,
+            'include_key_takeaways'      => false,
             'include_statistics'         => false,
             'internal_link_optimization' => false,
             'outbound_link_authority'    => true,
@@ -861,5 +862,57 @@ class Campaign_Shape_Transformer_Test extends TestCase
             }, ARRAY_FILTER_USE_BOTH))
         );
         $this->assertFalse($patch['seoRules']['references_list']);
+    }
+
+    /**
+     * specs/key-takeaways.md §9.1: the rule is on for new campaigns only. A
+     * campaign stored before it, in either shape, reads it as off, and saving
+     * that campaign from wp-admin does not switch it on.
+     *
+     * @dataProvider rules_stored_before_key_takeaways
+     */
+    public function test_opening_and_saving_an_older_campaign_leaves_key_takeaways_off(array $stored)
+    {
+        $wp    = Campaign_Shape_Transformer::cloud_to_wp(['campaignId' => 'c', 'seoRules' => $stored]);
+        $patch = $this->save_from_wp_admin($wp['intelligence']['seoRules']);
+
+        $this->assertTrue($patch['seoRules']['include_action_steps']);
+        $this->assertFalse($wp['intelligence']['seoRules']['include_key_takeaways'] ?? false);
+        $this->assertFalse($patch['seoRules']['include_key_takeaways'] ?? false);
+    }
+
+    public function rules_stored_before_key_takeaways(): array
+    {
+        return [
+            'a portal list'  => [['include_faq_section', 'include_action_steps', 'include_statistics']],
+            'a wp-admin map' => [['include_faq_section' => true, 'include_action_steps' => true, 'include_statistics' => false]],
+        ];
+    }
+
+    public function test_a_wp_admin_save_keeps_key_takeaways_as_the_customer_left_it()
+    {
+        $on  = $this->save_from_wp_admin(['include_action_steps' => true, 'include_key_takeaways' => true]);
+        $off = $this->save_from_wp_admin(['include_action_steps' => true, 'include_key_takeaways' => false]);
+
+        $this->assertTrue($on['seoRules']['include_key_takeaways']);
+        $this->assertFalse($off['seoRules']['include_key_takeaways']);
+    }
+
+    /**
+     * Returns the cloud patch of a wp-admin save: the SPA's rules through
+     * JSON, then the validator and patch builder Rest_Api runs.
+     */
+    private function save_from_wp_admin(array $seo_rules): array
+    {
+        $validated = Campaign_Validator::validate([
+            'name'                   => 'Portal campaign',
+            'topic'                  => 'A sufficiently long objective for the validator to accept',
+            'text_provider'          => 'gemini',
+            'cron_schedule'          => '0 9 * * 1',
+            'seo_optimization_rules' => json_decode(json_encode($seo_rules), true),
+        ]);
+        $this->assertIsArray($validated);
+
+        return Campaign_Shape_Transformer::wp_update_to_cloud($validated, []);
     }
 }

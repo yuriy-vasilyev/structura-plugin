@@ -322,6 +322,16 @@ logs, and settings unless you explicitly turn the toggle on first.
 
 == Changelog ==
 
+= 2.53.0 =
+* New: campaigns have an "Include key takeaways" option on paid plans.
+  A post written with it has a short list of its main points right
+  after the introduction, under a heading in the post's language. It is
+  on for new campaigns and off for the ones you already have.
+* Fixed: a list item that starts with a number keeps it. Before, "90
+  days is the usual notice" arrived as "days is the usual notice".
+* Fixed: after an update the plugin reports its new version at once.
+  Before, the report could wait for the next daily check.
+
 = 2.52.0 =
 * Fixed: generated images were not saved on sites where another plugin
   loads part of the WordPress media library early. The article arrived
@@ -673,6 +683,11 @@ repository:
 [github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md](https://github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md)
 
 == Upgrade Notice ==
+
+= 2.53.0 =
+Adds an "Include key takeaways" option for campaigns on paid plans and
+fixes list items that lost a number at their start. Safe upgrade. No
+database migrations.
 
 = 2.52.0 =
 Fixes generated images not being saved on some sites, depending on the
