@@ -162,6 +162,10 @@ class License_Manager
             // campaign. Best-effort; never blocks the activation result.
             Site_Reachability::probe_and_store();
 
+            // The key may belong to another workspace than before, whose list
+            // of this site's posts is empty. Queued, so nobody waits for it.
+            Site_Post_Sync::queue_full_sync();
+
             return $body;
         }
 

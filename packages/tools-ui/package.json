@@ -45,6 +45,18 @@
       "types": "./src/lib/site-address.ts",
       "import": "./src/lib/site-address.ts"
     },
+    "./robots": {
+      "types": "./src/lib/robots.ts",
+      "import": "./src/lib/robots.ts"
+    },
+    "./ai-crawlers": {
+      "types": "./src/lib/ai-crawlers.ts",
+      "import": "./src/lib/ai-crawlers.ts"
+    },
+    "./robots-rules": {
+      "types": "./src/lib/robots-rules.ts",
+      "import": "./src/lib/robots-rules.ts"
+    },
     "./tool-ui": {
       "types": "./src/ToolUi.tsx",
       "import": "./src/ToolUi.tsx"

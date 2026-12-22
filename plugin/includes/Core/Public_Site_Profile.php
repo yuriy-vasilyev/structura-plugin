@@ -336,31 +336,34 @@ final class Public_Site_Profile
      * Resolve the public URL for a post.
      *
      * Strategy mapping:
-     *   - `inherit`    → `get_permalink($post_id)` unchanged.
+     *   - `inherit`    → `get_permalink($post)` unchanged.
      *   - `prefixSwap` → `{publicUrl}/{lang}/blog/{slug}`.
      *   - `template`   → `{publicUrl}{permalinkTemplate}` with tokens
      *                    `{slug}`, `{lang}`, `{year}`, `{month}` swapped.
      *
      * Defensive fallback: any post without a usable `post_name` returns
-     * `get_permalink($post_id)` regardless of strategy. Auto-drafts and
+     * `get_permalink($post)` regardless of strategy. Auto-drafts and
      * posts saved before a slug is assigned would otherwise produce a
      * `/blog/` URL that 404s on the public site — handing the LLM a
      * broken URL is worse than regressing the one edge-case post to
      * the WP origin.
+     *
+     * @param int|\WP_Post $post An id, or a post object for the address the
+     *                           post had in that state (before a save).
      */
-    public function permalink_for_post(int $post_id): string
+    public function permalink_for_post($post): string
     {
-        if ($post_id <= 0) {
+        if ( ! $post instanceof \WP_Post && (int)$post <= 0) {
             return '';
         }
 
         if ($this->permalinkStrategy === self::STRATEGY_INHERIT) {
-            return (string)get_permalink($post_id);
+            return (string)get_permalink($post);
         }
 
-        $slug = (string)get_post_field('post_name', $post_id);
+        $slug = (string)get_post_field('post_name', $post);
         if ($slug === '') {
-            return (string)get_permalink($post_id);
+            return (string)get_permalink($post);
         }
 
         $lang = $this->defaultPermalinkLang !== '' ? $this->defaultPermalinkLang : 'en';
@@ -374,8 +377,8 @@ final class Public_Site_Profile
                 ? $this->permalinkTemplate
                 : '/{lang}/blog/{slug}';
 
-            $year  = (string)get_post_time('Y', true, $post_id);
-            $month = (string)get_post_time('m', true, $post_id);
+            $year  = (string)get_post_time('Y', true, $post);
+            $month = (string)get_post_time('m', true, $post);
 
             $rendered = strtr($template, [
                 '{slug}'  => $slug,
@@ -398,7 +401,7 @@ final class Public_Site_Profile
         // Defensive: an unrecognised strategy got past sanitize_strategy.
         // Returning the WP permalink keeps the site working — no broken
         // URLs leak into AI prompts.
-        return (string)get_permalink($post_id);
+        return (string)get_permalink($post);
     }
 
     /**

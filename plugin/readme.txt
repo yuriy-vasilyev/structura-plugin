@@ -183,6 +183,16 @@ What is sent and when (all of it only after you opt in):
   change your site title, tagline, language, or logo, so generated
   content keeps referring to your brand correctly. Licensed installs
   only.
+* **Published post list:** for each published, public post on your
+  site: its address, title, slug, post ID, publish and modified dates,
+  the meta description or excerpt, the focus keyphrase from your SEO
+  plugin, and for posts Structura wrote their language. Sent in the
+  background after you enter a license key, once after updating to the
+  version that added this, and again for a post you publish, rename,
+  unpublish or delete. Used so new posts link to the ones you already
+  have and do not repeat them. No post content, drafts, private or
+  password-protected posts, and no author names or emails. Licensed
+  installs only.
 * **Campaign run trigger:** campaign settings (persona reference,
   topic / keyword inputs, schedule), plugin trace ID. The cloud
   service generates the post body and pushes it back to the plugin
@@ -321,6 +331,16 @@ logs, and settings unless you explicitly turn the toggle on first.
    managed inside wp-admin.
 
 == Changelog ==
+
+= 2.54.0 =
+* New: Structura knows the posts your site already has. A new post
+  links to the ones that fit its topic, and a campaign skips a keyword
+  you already published a post on. For this the plugin sends the list
+  of your published posts (address, title, dates and focus keyphrase,
+  never the text) in the background. The "External services" section
+  lists every field.
+* Changed: the notice for a used-up keyword bank now says that every
+  keyword in it already has a post on your site.
 
 = 2.53.0 =
 * New: campaigns have an "Include key takeaways" option on paid plans.
@@ -683,6 +703,12 @@ repository:
 [github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md](https://github.com/yuriy-vasilyev/structura-plugin/blob/main/CHANGELOG.md)
 
 == Upgrade Notice ==
+
+= 2.54.0 =
+New posts link to fitting posts already on your site, and campaigns
+skip keywords you already covered. The plugin sends the list of your
+published posts for this, never their text. Safe upgrade. No database
+migrations.
 
 = 2.53.0 =
 Adds an "Include key takeaways" option for campaigns on paid plans and

@@ -4,6 +4,7 @@ import { type FC, type FormEvent, type ReactNode, useEffect, useId, useState } f
 import {
   AlertTriangle,
   ArrowRight,
+  Ban,
   BookOpen,
   CheckCircle2,
   ChevronDown,
@@ -488,8 +489,12 @@ export const ReportFooter: FC<{ title: string; body: string; children: ReactNode
 /* ─── Verdicts and Learn links (specs/blogseo-gap-analysis.md §4.11) ── */
 
 /** The soft-glow focus ring (specs/design-guide.md §6.5). */
-const FOCUS_GLOW =
+export const FOCUS_GLOW =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:shadow-[0_0_0_4px_rgba(99,102,241,0.15)]";
+
+/** The soft-glow focus ring drawn inside the control, for controls in an `overflow-hidden` box that would clip {@link FOCUS_GLOW}. */
+export const FOCUS_GLOW_INSET =
+  "focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_rgba(99,102,241,0.4),inset_0_0_0_4px_rgba(99,102,241,0.15)]";
 
 /**
  * Chip styles per intent. Text is the 800 shade (red and neutral 700) on the
@@ -525,17 +530,24 @@ const VERDICT_STYLE: Record<VerdictIntent, { icon: LucideIcon; chip: string; ico
   },
 };
 
+/** Icons a chip can draw instead of its intent's own. */
+const VERDICT_ICON_OVERRIDE: Record<"ban" | "check", LucideIcon> = { ban: Ban, check: CheckCircle2 };
+
 /**
  * A verdict: semantic colour, an icon and a label that carries the meaning
  * on its own (WCAG 1.4.1). `sm` is the Badge `sm` geometry; `xs` is for band
  * legends. A long label wraps into a stadium with the icon on its first line.
+ * `icon` swaps the intent's icon, as for "Blocked" on a neutral chip with a
+ * ban icon (specs/robots-txt-checker.md §13).
  */
-export const VerdictChip: FC<{ intent: VerdictIntent; label: string; size?: "sm" | "xs" }> = ({
-  intent,
-  label,
-  size = "sm",
-}) => {
-  const { icon: Icon, chip, iconClass } = VERDICT_STYLE[intent];
+export const VerdictChip: FC<{
+  intent: VerdictIntent;
+  label: string;
+  size?: "sm" | "xs";
+  icon?: "ban" | "check";
+}> = ({ intent, label, size = "sm", icon }) => {
+  const { chip, iconClass } = VERDICT_STYLE[intent];
+  const Icon = icon ? VERDICT_ICON_OVERRIDE[icon] : VERDICT_STYLE[intent].icon;
   // The dashed border takes a pixel of the padding, so every chip has the same outer size.
   const dashed = intent === "unknown";
   const box =

@@ -89,6 +89,8 @@ if ($should_wipe) {
         // Cron-time bookkeeping the plugin still owns locally.
         'structura_stat_generated_images',
         'structura_reported_plugin_version',
+        'structura_site_posts_sync',
+        'structura_site_posts_changes',
         // Prior-activation memory drives the SPA's "This site isn't
         // connected" banner. Wipe-all → reinstall must look like a
         // fresh wp.org install (no banner), per the contract at

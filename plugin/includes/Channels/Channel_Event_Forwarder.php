@@ -461,8 +461,8 @@ class Channel_Event_Forwarder implements Channel_Event_Forwarder_Interface
         if ($focus === '') {
             $focus = (string)get_post_meta($post_id, 'rank_math_focus_keyword', true);
         }
-        $description = $this->expanded_seo_meta($post_id, '_yoast_wpseo_metadesc', 'rank_math_description');
-        $title = $this->expanded_seo_meta($post_id, '_yoast_wpseo_title', 'rank_math_title');
+        $description = self::expanded_seo_meta($post_id, '_yoast_wpseo_metadesc', 'rank_math_description');
+        $title = self::expanded_seo_meta($post_id, '_yoast_wpseo_title', 'rank_math_title');
         $language = (string)get_post_meta($post_id, '_structura_content_language', true);
         if ($language === '' || $language === 'default') {
             $language = $payload['locale'];
@@ -499,7 +499,7 @@ class Channel_Event_Forwarder implements Channel_Event_Forwarder_Interface
     }
 
     /** Returns expanded Yoast or Rank Math metadata. */
-    private function expanded_seo_meta(int $post_id, string $yoast_key, string $rank_math_key): string
+    public static function expanded_seo_meta(int $post_id, string $yoast_key, string $rank_math_key): string
     {
         $value = (string)get_post_meta($post_id, $yoast_key, true);
         if ($value !== '') {

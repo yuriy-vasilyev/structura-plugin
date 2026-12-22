@@ -106,6 +106,11 @@ export function isValidToolInput(tool: ToolId, raw: string): boolean {
   }
 }
 
+/** Returns `value` when it is a supported locale, else `"en"`. */
+function localeOf(value: unknown): SupportedLocale {
+  return (SUPPORTED_LOCALES as readonly string[]).includes(value as string) ? (value as SupportedLocale) : "en";
+}
+
 /**
  * Validate a request body for `tool`. The country is only accepted on the
  * keyword generator, the one market-aware tool; the SEO and DR checkers
@@ -117,9 +122,7 @@ export function validateToolRequest(tool: ToolId, body: unknown): ValidationResu
   const b = body as Record<string, unknown>;
   if (typeof b.input !== "string" || !isValidToolInput(tool, b.input)) return { ok: false };
 
-  const locale = (SUPPORTED_LOCALES as readonly string[]).includes(b.locale as string)
-    ? (b.locale as SupportedLocale)
-    : "en";
+  const locale = localeOf(b.locale);
 
   if (tool === "seo-checker" || tool === "authority") {
     return { ok: true, value: { input: b.input.trim(), locale } };
@@ -132,6 +135,19 @@ export function validateToolRequest(tool: ToolId, body: unknown): ValidationResu
     country = b.country as ToolCountry;
   }
   return { ok: true, value: { input: b.input.trim(), locale, ...(country ? { country } : {}) } };
+}
+
+/**
+ * Validate a robots.txt checker request (specs/robots-txt-checker.md §3,
+ * §4.4): a site address under the DR checker's domain rule, and the locale
+ * as for the other tools. Its own function because `robots` is not a
+ * {@link ToolId}. Other fields are dropped.
+ */
+export function validateRobotsRequest(body: unknown): ValidationResult {
+  if (!body || typeof body !== "object") return { ok: false };
+  const b = body as Record<string, unknown>;
+  if (typeof b.input !== "string" || !isValidDomain(b.input)) return { ok: false };
+  return { ok: true, value: { input: b.input.trim(), locale: localeOf(b.locale) } };
 }
 
 /** Default market per site locale, matching the function's fallback. */

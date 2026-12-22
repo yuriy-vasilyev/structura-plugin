@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.54.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.53.0...v2.54.0) (2026-12-22)
+
+
+### Features
+
+* **functions:** fetch a site's robots.txt for the free checker ([ae38444](https://github.com/yuriy-vasilyev/structura-core/commit/ae38444516a27dd72a1e02fa4d2545f0ff85cd48))
+* **functions:** link each new post to fitting posts already on the site ([175615d](https://github.com/yuriy-vasilyev/structura-core/commit/175615d548b8f920448506bb280a2e62d3aa784b))
+* **functions:** return a post's sections as separate fields ([7313dca](https://github.com/yuriy-vasilyev/structura-core/commit/7313dca3d06b8bae71d962ee4e6e186d6a6db35a))
+* **functions:** say how far a read of a site's posts is and when the last one ended ([e35750c](https://github.com/yuriy-vasilyev/structura-core/commit/e35750cf5735af8c6c6eea408b81f8746b1b9429))
+* **functions:** skip a keyword the site already has a post on ([1932d79](https://github.com/yuriy-vasilyev/structura-core/commit/1932d79fff022877002dc4e7856bbac81374ad25))
+* **plugin:** send the site's published posts to Structura Cloud ([8df0001](https://github.com/yuriy-vasilyev/structura-core/commit/8df0001a76b2509c4a544cd7c3994d1ce8ac4b35))
+* **web:** show a site's published posts in setup and on its profile page ([94ab521](https://github.com/yuriy-vasilyev/structura-core/commit/94ab521542bafdfd7504923d88cf46febe2f28e0))
+* **www:** add the robots.txt checker ([9c77798](https://github.com/yuriy-vasilyev/structura-core/commit/9c77798762c2ac59bd47ec85d816ca96a09784bd))
+
+
+### Bug Fixes
+
+* **functions:** a draft no longer reports the IndexNow channel as unreachable ([0db8688](https://github.com/yuriy-vasilyev/structura-core/commit/0db86888d43cecd38df09a3b37930497fadb7647))
+* **functions:** ignore a post list sent by a copy of the site ([c34f5e9](https://github.com/yuriy-vasilyev/structura-core/commit/c34f5e9211ddc4699d13481b87a3e240eac35f47))
+
 ## [2.53.0](https://github.com/yuriy-vasilyev/structura-core/compare/v2.52.0...v2.53.0) (2026-12-22)
 
 

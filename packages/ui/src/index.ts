@@ -59,6 +59,7 @@ export * from "./components/VoiceBasis";
 export * from "./components/VoiceSources";
 export * from "./components/VoiceExcerpts";
 export * from "./components/VoiceInvite";
+export * from "./components/BlogPosts";
 export * from "./components/TextArea";
 export * from "./components/Select";
 export * from "./components/RecommendedLabel";

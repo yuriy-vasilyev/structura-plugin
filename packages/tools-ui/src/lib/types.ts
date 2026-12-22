@@ -18,6 +18,22 @@ export function isToolId(value: unknown): value is ToolId {
   return typeof value === "string" && (TOOL_IDS as readonly string[]).includes(value);
 }
 
+/**
+ * Tool id of the robots.txt checker, as used in `/api/tools/robots` and the
+ * function's `tool` field (specs/robots-txt-checker.md §4.4).
+ *
+ * @remarks
+ * Deliberately not in {@link TOOL_IDS}: the customer portal builds its tool
+ * list, allowance meter and deep links from that list, www's visitor limit
+ * loops over it, and `memberSeoToolsPortal` refuses this id. The check
+ * spends nothing upstream, so it has its own limiter bucket and its own
+ * branch in the www route and in the function.
+ */
+export const ROBOTS_TOOL_ID = "robots";
+
+/** The type of {@link ROBOTS_TOOL_ID}. */
+export type RobotsToolId = typeof ROBOTS_TOOL_ID;
+
 /** Countries the market-aware tools accept, in select-box order. */
 export const TOOL_COUNTRIES = ["us", "gb", "ca", "au", "de", "at", "ch", "es", "mx", "fr", "be"] as const;
 
@@ -163,6 +179,55 @@ export interface KeywordsResult {
   language?: string;
   fetchedAt: string;
   items: KeywordRow[];
+}
+
+/**
+ * What a site's robots.txt answer means for a crawler
+ * (specs/robots-txt-checker.md §3 item 1): `found` (2xx plain text),
+ * `missing` (4xx other than 401, 403, 429), `refused` (401, 403),
+ * `server_error` (5xx, 429), `not_text` (2xx of another content type),
+ * `unreachable` (no usable answer: DNS, connection, deadline, a redirect
+ * chain that is too long or leaves the public network).
+ *
+ * Function copy: `RobotsFileStatus` in
+ * `functions/src/public-tools/tools/robots.ts`.
+ */
+export type RobotsFileStatus = "found" | "missing" | "refused" | "server_error" | "not_text" | "unreachable";
+
+/**
+ * Result of `robots`. Every file status is a successful answer; the browser
+ * parses `body`.
+ *
+ * Function copy: `RobotsResult` in `functions/src/public-tools/tools/robots.ts`.
+ */
+export interface RobotsResult {
+  /** The normalised host that was asked; the rules apply to it even after a redirect. */
+  host: string;
+  /** ISO time of the fetch; a cached result keeps the time it was fetched. */
+  fetchedAt: string;
+  /**
+   * For `found`, the URL that answered after redirects; for other answers
+   * from a server, the URL that was asked. `null` when `unreachable`.
+   */
+  finalUrl: string | null;
+  /** What the answer means for a crawler; see {@link RobotsFileStatus}. */
+  status: RobotsFileStatus;
+  /** Status code of an answer that was not used as the file; absent for `found`. */
+  httpStatus?: number;
+  /** For `not_text` only: the media type without parameters, at most 100 characters, `""` when none was named. */
+  contentType?: string;
+  /** True when the file was cut at 500 KiB (512,000 bytes). */
+  truncated: boolean;
+  /** For `found` only: the file as text. */
+  body?: string;
+}
+
+/** Body `/api/tools/robots` returns on success. */
+export interface RobotsSuccessBody {
+  ok: true;
+  tool: RobotsToolId;
+  cached: boolean;
+  result: RobotsResult;
 }
 
 /** Result type per tool id. */

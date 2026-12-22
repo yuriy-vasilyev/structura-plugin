@@ -156,7 +156,7 @@ function copyDict(): Record<string, string> {
       "structura",
     ),
     "notices.seoIntel.bankExhausted.body": __(
-      "{{campaignName}} has already published a post for every keyword in its bank, so scheduled posts are paused rather than repeating a topic. Add or re-discover keywords to start it up again.",
+      "Every keyword in {{campaignName}}'s bank already has a post on your site, so scheduled posts are paused rather than repeating a topic. Add or re-discover keywords to start it up again.",
       "structura",
     ),
     "notices.seoIntel.bankExhausted.cta": __("Add keywords", "structura"),

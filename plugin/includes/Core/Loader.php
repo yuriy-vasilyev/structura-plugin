@@ -107,6 +107,11 @@ class Loader
         $site_identity_sync = new Site_Identity_Sync();
         $site_identity_sync->init();
 
+        // Site post index: report the site's published posts to the cloud.
+        // Spec: specs/site-post-index.md §4.2.
+        $site_post_sync = new Site_Post_Sync();
+        $site_post_sync->init();
+
         // Site Health probes — surface environmental problems (low MySQL
         // packet size, disabled WP-Cron, unwritable uploads dir) in
         // Tools → Site Health so operators see the underlying cause

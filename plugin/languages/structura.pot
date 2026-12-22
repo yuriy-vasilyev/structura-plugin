@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T10:18:56+00:00\n"
+"POT-Creation-Date: 2026-12-22T17:54:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: structura\n"
@@ -409,7 +409,7 @@ msgstr ""
 #: .tmp-wporg/structura/includes/Api/Rest_Api.php:3688
 #: .tmp-wporg/structura/includes/Core/License_Manager.php:567
 #: plugin/includes/Api/Rest_Api.php:5224
-#: plugin/includes/Core/License_Manager.php:652
+#: plugin/includes/Core/License_Manager.php:656
 msgid "Site removed from your activations."
 msgstr ""
 
@@ -701,17 +701,17 @@ msgid "Persona"
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/License_Manager.php:550
-#: plugin/includes/Core/License_Manager.php:634
+#: plugin/includes/Core/License_Manager.php:638
 msgid "Unknown error from server."
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/License_Manager.php:675
-#: plugin/includes/Core/License_Manager.php:810
+#: plugin/includes/Core/License_Manager.php:814
 msgid "House voice"
 msgstr ""
 
 #: .tmp-wporg/structura/includes/Core/License_Manager.php:676
-#: plugin/includes/Core/License_Manager.php:811
+#: plugin/includes/Core/License_Manager.php:815
 msgid ""
 "Write clearly and naturally for this site's audience. Adapt tone to the "
 "topic and keep guidance practical."
@@ -8311,9 +8311,9 @@ msgstr ""
 
 #: client/src/features/notices/utils.ts:158
 msgid ""
-"{{campaignName}} has already published a post for every keyword in its bank, "
-"so scheduled posts are paused rather than repeating a topic. Add or re-"
-"discover keywords to start it up again."
+"Every keyword in {{campaignName}}'s bank already has a post on your site, so "
+"scheduled posts are paused rather than repeating a topic. Add or re-discover "
+"keywords to start it up again."
 msgstr ""
 
 #: client/src/features/notices/utils.ts:163

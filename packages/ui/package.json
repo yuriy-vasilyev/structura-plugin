@@ -61,6 +61,10 @@
       "types": "./src/components/Select.tsx",
       "import": "./src/components/Select.tsx"
     },
+    "./combobox": {
+      "types": "./src/components/Combobox.tsx",
+      "import": "./src/components/Combobox.tsx"
+    },
     "./stepper": {
       "types": "./src/components/Stepper.tsx",
       "import": "./src/components/Stepper.tsx"
